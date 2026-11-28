@@ -1,0 +1,483 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import type { Locale, ProjectItem } from '../data/types';
+import { getNextProject } from '../utils/portfolio';
+import {
+  getFinalMediaGallery,
+  getMediaSlot,
+  getProjectMedia,
+  type ProjectMediaItem,
+} from '../data/media';
+import {
+  bstring,
+  getCaseStudyContent,
+  localizeField,
+  projectClientAr,
+  projectDurationAr,
+  projectIndustryAr,
+  projectRoleAr,
+  projectStatusAr,
+  uiCopy,
+} from '../data/translations';
+import { AnnotatedFigure } from './AnnotatedFigure';
+import { MediaLightbox } from './MediaLightbox';
+
+interface CaseStudyViewProps {
+  project: ProjectItem;
+  locale: Locale;
+  onBackHome: () => void;
+  onOpenProject: (slug: string) => void;
+}
+
+type SectionKey = 'context' | 'research' | 'approach' | 'solution' | 'outcome' | 'reflection';
+
+const SECTION_KEYS: SectionKey[] = [
+  'context',
+  'research',
+  'approach',
+  'solution',
+  'outcome',
+  'reflection',
+];
+
+export function CaseStudyView({
+  project,
+  locale,
+  onBackHome,
+  onOpenProject,
+}: CaseStudyViewProps) {
+  const [activeToc, setActiveToc] = useState<SectionKey>('context');
+  const [lightboxItem, setLightboxItem] = useState<ProjectMediaItem | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const content = getCaseStudyContent(project);
+  const nextProject = getNextProject(project.slug);
+  const allMedia = getProjectMedia(project.slug);
+  const heroMedia = getMediaSlot(project.slug, 'hero');
+  const beforeMedia = getMediaSlot(project.slug, 'before');
+  const decision1Media = getMediaSlot(project.slug, 'decision-1');
+  const decision2Media = getMediaSlot(project.slug, 'decision-2');
+  const decision3Media = getMediaSlot(project.slug, 'decision-3');
+  const flowMedia = getMediaSlot(project.slug, 'flow');
+  const systemMedia = getMediaSlot(project.slug, 'system');
+  const finalGallery = getFinalMediaGallery(project.slug);
+
+  const BackArrow = locale === 'ar' ? ArrowRight : ArrowLeft;
+  const ForwardArrow = locale === 'ar' ? ArrowLeft : ArrowRight;
+
+  useEffect(() => {
+    setLightboxItem(null);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [project.slug]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveToc(entry.target.id as SectionKey);
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+
+    for (const key of SECTION_KEYS) {
+      const el = document.getElementById(key);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, [project.slug]);
+
+  const handleOpenLightbox = (item: ProjectMediaItem, triggerEl: HTMLButtonElement | null) => {
+    lastTriggerRef.current = triggerEl;
+    setLightboxItem(item);
+  };
+
+  const handleCloseLightbox = () => {
+    setLightboxItem(null);
+    requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  };
+
+  const clientLabel = localizeField(project.client, projectClientAr, locale);
+  const roleLabel = localizeField(project.role, projectRoleAr, locale);
+  const industryLabel = localizeField(project.industry, projectIndustryAr, locale);
+  const statusLabel = localizeField(project.status, projectStatusAr, locale);
+  const durationLabel = project.duration
+    ? localizeField(project.duration, projectDurationAr, locale)
+    : null;
+  const timelineLabel = durationLabel ? `${project.year} · ${durationLabel}` : project.year;
+
+  const approachDecisions = [decision2Media, decision3Media].filter(
+    (m): m is ProjectMediaItem => Boolean(m)
+  );
+
+  return (
+    <article className="bg-white text-[#0D0D0F]">
+      {/* Header + Hero Image (eager load) */}
+      <header className="border-b border-[#E4E4E7] pt-10 lg:pt-14 pb-14 lg:pb-24">
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="inline-flex items-center gap-2 text-xs font-mono-label text-[#52525B] hover:text-[#0D0D0F] transition-colors mb-8 cursor-pointer min-h-[44px] py-2"
+          >
+            <BackArrow className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{uiCopy.caseStudy.backToWork[locale]}</span>
+          </button>
+
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-label text-[#52525B] mb-4">
+            <span className="text-[#0D0D0F] font-medium">{project.business}</span>
+            <span aria-hidden="true">·</span>
+            <span>{industryLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.company}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">{project.year}</span>
+          </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="max-w-[70ch]">
+              <h1 className="font-editorial type-h1 tracking-tight font-medium text-[#0D0D0F] mb-6">
+                {project.title}
+              </h1>
+              <p className="text-lg sm:text-xl text-[#52525B] leading-relaxed max-w-[70ch]">
+                {bstring(project.oneLiner, locale)}
+              </p>
+            </div>
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="view-live-btn"
+                className="inline-flex items-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start lg:self-end min-h-[44px]"
+              >
+                <span>{uiCopy.caseStudy.viewLive[locale]}</span>
+                <ArrowUpRight className="w-4 h-4 rtl:rotate-270" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+
+          {heroMedia && (
+            <AnnotatedFigure
+              item={heroMedia}
+              locale={locale}
+              eager
+              onOpenLightbox={handleOpenLightbox}
+            />
+          )}
+        </div>
+      </header>
+
+      {/* 4-Column Metadata Strip (collapses to 2 columns on mobile) */}
+      <section className="bg-[#F7F7F7] border-b border-[#E4E4E7]">
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+          <dl
+            data-testid="case-study-metadata"
+            className="grid grid-cols-2 lg:grid-cols-4"
+          >
+            <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7]">
+              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                {uiCopy.caseStudy.metaClient[locale]}
+              </dt>
+              <dd className="text-sm font-medium text-[#0D0D0F]">{clientLabel}</dd>
+            </div>
+            <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7]">
+              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                {uiCopy.caseStudy.metaRole[locale]}
+              </dt>
+              <dd className="text-sm font-medium text-[#0D0D0F]">{roleLabel}</dd>
+            </div>
+            <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7]">
+              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                {uiCopy.caseStudy.metaTimeline[locale]}
+              </dt>
+              <dd className="text-sm font-medium text-[#0D0D0F] tabular-nums">{timelineLabel}</dd>
+            </div>
+            <div className="py-6 ps-4 lg:ps-6">
+              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                {uiCopy.caseStudy.metaIndustry[locale]}
+              </dt>
+              <dd className="text-sm font-medium text-[#0D0D0F]">{industryLabel}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* 3 Callout Pillars + "The idea" Block */}
+      <section className="border-b border-[#E4E4E7] py-14 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-8 space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#E4E4E7] divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-[#E4E4E7]">
+            {[
+              { label: uiCopy.caseStudy.calloutPattern[locale], value: content.callouts.pattern },
+              { label: uiCopy.caseStudy.calloutStructure[locale], value: content.callouts.structure },
+              { label: uiCopy.caseStudy.calloutSystem[locale], value: content.callouts.system },
+            ].map((callout, idx) => (
+              <div key={idx} className="py-6 md:px-6 first:ps-0 last:pe-0">
+                <h2 className="font-mono-label text-xs text-[#52525B] mb-3">
+                  {callout.label}
+                </h2>
+                <p className="text-sm text-[#0D0D0F] leading-relaxed max-w-[70ch]">
+                  {bstring(callout.value, locale)}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-s-2 border-[#0D0D0F] bg-[#F7F7F7] p-6 sm:p-8">
+            <h2 className="font-mono-label text-xs text-[#52525B] mb-3">
+              {uiCopy.caseStudy.theIdeaTitle[locale]}
+            </h2>
+            <p className="font-editorial type-h3 text-[#0D0D0F] max-w-[70ch]">
+              {bstring(content.theIdea, locale)}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content with Sticky "On this page" Sidebar */}
+      <section className="py-14 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Sticky Sidebar TOC */}
+            <aside className="lg:col-span-3 lg:sticky lg:top-24 border-b lg:border-b-0 pb-6 lg:pb-0 border-[#E4E4E7]">
+              <h2 className="font-mono-label text-xs text-[#52525B] mb-4">
+                {uiCopy.caseStudy.onThisPage[locale]}
+              </h2>
+              <nav
+                aria-label={uiCopy.caseStudy.onThisPage[locale]}
+                data-testid="case-study-toc"
+                className="flex flex-row lg:flex-col flex-wrap gap-2 lg:gap-0 lg:border-s lg:border-[#E4E4E7]"
+              >
+                {SECTION_KEYS.map((key, idx) => {
+                  const isActive = activeToc === key;
+                  return (
+                    <a
+                      key={key}
+                      href={`#${key}`}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`inline-flex items-center text-xs sm:text-sm min-h-[44px] py-2 px-3 lg:ps-4 lg:pe-2 border lg:border-0 lg:-ms-[1px] lg:border-s-2 transition-colors ${
+                        isActive
+                          ? 'text-[#0D0D0F] font-semibold border-[#0D0D0F] lg:border-[#0D0D0F] bg-[#F7F7F7] lg:bg-transparent'
+                          : 'text-[#52525B] border-[#E4E4E7] lg:border-transparent hover:text-[#0D0D0F]'
+                      }`}
+                    >
+                      <span className="font-mono-label text-[11px] text-[#52525B] me-2 tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span>{uiCopy.caseStudy.toc[key][locale]}</span>
+                    </a>
+                  );
+                })}
+              </nav>
+            </aside>
+
+            {/* Six Editorial Sections */}
+            <div className="lg:col-span-9 space-y-16">
+              {/* 01 Context */}
+              <section id="context" className="scroll-mt-24 space-y-6">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                  {uiCopy.caseStudy.toc.context[locale]}
+                </h2>
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                  {content.sections.context.map((p, i) => (
+                    <p key={i}>{bstring(p, locale)}</p>
+                  ))}
+                </div>
+                {beforeMedia && (
+                  <AnnotatedFigure
+                    item={beforeMedia}
+                    locale={locale}
+                    onOpenLightbox={handleOpenLightbox}
+                    className="pt-2"
+                  />
+                )}
+              </section>
+
+              {/* 02 Research and discovery */}
+              <section id="research" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                  {uiCopy.caseStudy.toc.research[locale]}
+                </h2>
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                  {content.sections.research.map((p, i) => (
+                    <p key={i}>{bstring(p, locale)}</p>
+                  ))}
+                </div>
+                {decision1Media && (
+                  <AnnotatedFigure
+                    item={decision1Media}
+                    locale={locale}
+                    onOpenLightbox={handleOpenLightbox}
+                    className="pt-2"
+                  />
+                )}
+              </section>
+
+              {/* 03 Approach */}
+              <section id="approach" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                  {uiCopy.caseStudy.toc.approach[locale]}
+                </h2>
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                  {content.sections.approach.map((p, i) => (
+                    <p key={i}>{bstring(p, locale)}</p>
+                  ))}
+                </div>
+
+                {approachDecisions.length > 0 && (
+                  <div
+                    className={`grid grid-cols-1 ${
+                      approachDecisions.length > 1 ? 'md:grid-cols-2' : ''
+                    } gap-6 pt-2`}
+                  >
+                    {approachDecisions.map((decisionItem) => (
+                      <AnnotatedFigure
+                        key={decisionItem.slot}
+                        item={decisionItem}
+                        locale={locale}
+                        onOpenLightbox={handleOpenLightbox}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {flowMedia && (
+                  <AnnotatedFigure
+                    item={flowMedia}
+                    locale={locale}
+                    onOpenLightbox={handleOpenLightbox}
+                    className="pt-2"
+                  />
+                )}
+              </section>
+
+              {/* 04 Solution */}
+              <section id="solution" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                  {uiCopy.caseStudy.toc.solution[locale]}
+                </h2>
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                  {content.sections.solution.map((p, i) => (
+                    <p key={i}>{bstring(p, locale)}</p>
+                  ))}
+                </div>
+
+                {systemMedia && (
+                  <AnnotatedFigure
+                    item={systemMedia}
+                    locale={locale}
+                    onOpenLightbox={handleOpenLightbox}
+                    className="pt-2"
+                  />
+                )}
+
+                {finalGallery.length > 0 && (
+                  <div
+                    data-testid="final-screens-gallery"
+                    className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2"
+                  >
+                    {finalGallery.map((screenItem) => (
+                      <AnnotatedFigure
+                        key={screenItem.slot}
+                        item={screenItem}
+                        locale={locale}
+                        onOpenLightbox={handleOpenLightbox}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              {/* 05 Outcome */}
+              <section id="outcome" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                  {uiCopy.caseStudy.toc.outcome[locale]}
+                </h2>
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                  {content.sections.outcome.map((p, i) => (
+                    <p key={i}>{bstring(p, locale)}</p>
+                  ))}
+                </div>
+
+                {/* Honest outcome notice (zero invented metrics) */}
+                <div
+                  data-testid="outcome-honesty-notice"
+                  className="border-s-2 border-[#0D0D0F] bg-[#F7F7F7] p-6"
+                >
+                  <p className="font-mono-label text-xs text-[#0D0D0F] font-medium mb-2">
+                    {uiCopy.caseStudy.noMetricsBadge[locale]}
+                  </p>
+                  <p className="text-sm text-[#52525B] leading-relaxed max-w-[70ch]">
+                    {bstring(content.outcomeNotice, locale)}
+                  </p>
+                  <p className="text-xs font-mono-label text-[#52525B] mt-3">
+                    {uiCopy.caseStudy.metaStatus[locale]}: {statusLabel}
+                  </p>
+                </div>
+              </section>
+
+              {/* 06 Reflection */}
+              <section id="reflection" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                  {uiCopy.caseStudy.toc.reflection[locale]}
+                </h2>
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                  {content.sections.reflection.map((p, i) => (
+                    <p key={i}>{bstring(p, locale)}</p>
+                  ))}
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Next Project Footer Strip */}
+      <section className="border-t border-[#E4E4E7] bg-[#F7F7F7] py-14 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p className="font-mono-label text-xs text-[#52525B] mb-2">
+              {uiCopy.caseStudy.nextProject[locale]}
+            </p>
+            <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+              {nextProject.title}
+            </h2>
+            <p className="text-sm text-[#52525B] mt-2 max-w-[70ch]">
+              {bstring(nextProject.oneLiner, locale)}
+            </p>
+          </div>
+
+          <a
+            href={locale === 'ar' ? `/ar/work/${nextProject.slug}` : `/work/${nextProject.slug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenProject(nextProject.slug);
+            }}
+            data-testid="next-project-link"
+            className="group inline-flex items-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start sm:self-center min-h-[44px]"
+          >
+            <span>{uiCopy.cards.readCaseStudy[locale]}</span>
+            <ForwardArrow
+              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </section>
+
+      <MediaLightbox
+        items={allMedia}
+        activeItem={lightboxItem}
+        locale={locale}
+        onSelect={setLightboxItem}
+        onClose={handleCloseLightbox}
+      />
+    </article>
+  );
+}

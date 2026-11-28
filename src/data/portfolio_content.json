@@ -1,0 +1,438 @@
+{
+  "meta": {
+    "siteTitle": { "en": "Dena Elmasry · UX/UI & Product Designer", "ar": "دينا المصري · مصممة UX/UI ومنتجات رقمية" },
+    "description": {
+      "en": "Senior UX/UI and Product Designer designing multi-role platforms, bilingual Arabic and English interfaces and design systems.",
+      "ar": "مصممة UX/UI ومنتجات رقمية، أصمّم منصات متعددة الأدوار وواجهات ثنائية اللغة بالعربية والإنجليزية وأنظمة تصميم."
+    },
+    "defaultLocale": "en",
+    "locales": ["en", "ar"],
+    "domainNote": "Free static hosting for now; a custom domain (denaelmasry.com) may be connected later."
+  },
+  "person": {
+    "name": { "en": "Dena Mohamed Elmasry", "ar": "دينا محمد المصري" },
+    "shortName": { "en": "Dena Elmasry", "ar": "دينا المصري" },
+    "title": { "en": "Senior UX/UI & Product Designer", "ar": "مصممة UX/UI ومنتجات رقمية" },
+    "location": { "en": "Alexandria, Egypt", "ar": "الإسكندرية، مصر" },
+    "email": "denaelmasry@icloud.com",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/dena-mohamed-elmasry/",
+      "behance": "https://www.behance.net/Denaelmasrii",
+      "upwork": "https://www.upwork.com/freelancers/~014314401cdfab530f"
+    },
+    "cv": "https://drive.google.com/file/d/1qk5nKmjCWOCHn84xSRiZ29JJmS817OJ2/view?usp=sharing",
+    "photo": "/dena.jpg"
+  },
+  "nav": {
+    "items": [
+      { "id": "work", "en": "Work", "ar": "الأعمال" },
+      { "id": "approach", "en": "Approach", "ar": "المنهج" },
+      { "id": "about", "en": "About", "ar": "عني" },
+      { "id": "contact", "en": "Contact", "ar": "تواصل" }
+    ],
+    "cvButton": { "en": "Download CV", "ar": "تحميل السيرة الذاتية" }
+  },
+  "hero": {
+    "eyebrow": { "en": "Senior UX/UI & Product Designer · Alexandria · Egypt", "ar": "مصممة UX/UI ومنتجات رقمية · الإسكندرية · مصر" },
+    "headlineOptions": {
+      "A": { "en": "Designing products where complexity feels simple.", "ar": "تصميم منتجات تبدو فيها التعقيدات بسيطة." },
+      "B": { "en": "I design complex products in Arabic and English.", "ar": "أصمّم منتجات معقّدة بالعربية والإنجليزية." },
+      "C": { "en": "Structure first. Then the screens.", "ar": "الهيكل أولاً، ثم الشاشات." }
+    },
+    "headlineDefault": "A",
+    "sub": {
+      "en": "I'm Dena Elmasry, a Senior Product Designer focused on turning complex business requirements into meaningful digital experiences. With 5 years of experience across SaaS and B2B products, I bring together product thinking, UX strategy, and scalable UI systems to build solutions that work for both users and businesses.",
+      "ar": "أنا دينا المصري، مصممة منتجات أولى أركّز على تحويل متطلبات الأعمال المعقّدة إلى تجارب رقمية ذات معنى. بخبرة ٥ سنوات في منتجات SaaS وB2B، أجمع بين التفكير المنتجّي واستراتيجية تجربة المستخدم وأنظمة واجهات قابلة للتوسّع لبناء حلول تخدم المستخدمين والأعمال معاً."
+    },
+    "openToWork": { "en": "Open to full-time opportunities · Remote first", "ar": "متاحة لفرص العمل بدوام كامل · العمل عن بُعد أولاً" },
+    "buttons": {
+      "primary": { "en": "Selected work", "ar": "الأعمال المختارة", "target": "#work" },
+      "secondary": { "en": "Download CV", "ar": "تحميل السيرة الذاتية", "target": "https://drive.google.com/file/d/1qk5nKmjCWOCHn84xSRiZ29JJmS817OJ2/view?usp=sharing" }
+    },
+    "diagram": {
+      "description": "Interactive roles-by-permissions grid. Roles: Admin, Owner, Department head. Widgets: Orders, Users, Reports, Billing, Settings. Selecting a role highlights the widgets it can see.",
+      "roles": [
+        { "id": "admin", "en": "Admin", "ar": "المشرف", "sees": ["orders", "users", "reports", "billing", "settings"] },
+        { "id": "owner", "en": "Owner", "ar": "المالك", "sees": ["orders", "reports", "billing"] },
+        { "id": "head", "en": "Department head", "ar": "رئيس القسم", "sees": ["orders", "reports"] }
+      ],
+      "widgets": [
+        { "id": "orders", "en": "Orders", "ar": "الطلبات" },
+        { "id": "users", "en": "Users", "ar": "المستخدمون" },
+        { "id": "reports", "en": "Reports", "ar": "التقارير" },
+        { "id": "billing", "en": "Billing", "ar": "الفوترة" },
+        { "id": "settings", "en": "Settings", "ar": "الإعدادات" }
+      ]
+    }
+  },
+  "glance": [
+    { "value": { "en": "5 years", "ar": "٥ سنوات" }, "label": { "en": "designing web and mobile products", "ar": "في تصميم منتجات الويب والموبايل" } },
+    { "value": { "en": "5", "ar": "٥" }, "label": { "en": "live products", "ar": "منتجات حيّة" } },
+    { "value": { "en": "15", "ar": "١٥" }, "label": { "en": "case studies", "ar": "دراسة حالة" } },
+    { "value": { "en": "RTL + LTR", "ar": "RTL + LTR" }, "label": { "en": "Arabic and English, designed together", "ar": "العربية والإنجليزية، تُصمَّمان معاً" } }
+  ],
+  "glanceNote": "The 5 live products are 3KEYS, Mini Market, Glimsy, Vocacy and Skills Bank. Do not call this section Impact: there are no outcome metrics.",
+  "approach": [
+    {
+      "n": "01",
+      "title": { "en": "Roles and permissions first", "ar": "الأدوار والصلاحيات أولاً" },
+      "body": {
+        "en": "Before any screen, I map who can see and do what. Wessam, PEIP and Qa3aa all started this way.",
+        "ar": "قبل أي شاشة، أرسم من يرى ماذا ومن يفعل ماذا. بدأت Wessam وPEIP وQa3aa بهذه الطريقة."
+      },
+      "evidence": ["wessam", "peip", "qa3aa"]
+    },
+    {
+      "n": "02",
+      "title": { "en": "Systems that work in both directions", "ar": "أنظمة تعمل في الاتجاهين" },
+      "body": {
+        "en": "Arabic and English are designed together, with tokens and components that hold in RTL and LTR.",
+        "ar": "أصمّم العربية والإنجليزية معاً، بمتغيّرات ومكوّنات تصلح لـ RTL وLTR."
+      },
+      "evidence": ["vocacy", "mixed-miles", "jeddahderm"]
+    },
+    {
+      "n": "03",
+      "title": { "en": "AI speeds me up. The decisions stay mine.", "ar": "الذكاء الاصطناعي يسرّع عملي، والقرارات تبقى لي." },
+      "body": {
+        "en": "I use Figma Make for wireframes, and Lovable and Codex to turn a finished design into a working build, as I did for PEIP.",
+        "ar": "أستخدم Figma Make للـ wireframes، وLovable وCodex لتحويل تصميم مكتمل إلى نسخة تعمل، كما فعلت في PEIP."
+      },
+      "evidence": ["peip"]
+    }
+  ],
+  "about": {
+    "headline": { "en": "Senior Product Designer", "ar": "مصممة UX/UI ومنتجات رقمية" },
+    "leadIntro": {
+      "en": "I'm a Senior UX/UI and Product Designer based in Alexandria, Egypt, with 5 years of experience creating digital products across SaaS, B2B, and e-commerce. My work focuses on simplifying complex workflows, designing multi-role platforms, and building scalable design systems, with experience delivering bilingual Arabic and English experiences for the Saudi and MENA markets.",
+      "ar": "أنا مصممة UX/UI ومنتجات رقمية أولى مقيمة في الإسكندرية، مصر، بخبرة 5 سنوات في تصميم المنتجات الرقمية في مجالات SaaS وB2B والتجارة الإلكترونية. يركز عملي على تبسيط سير العمل المعقد، وتصميم المنصات متعددة الأدوار، وبناء أنظمة تصميم قابلة للتوسع، مع خبرة في تقديم تجارب ثنائية اللغة بالعربية والإنجليزية للأسواق السعودية ومنطقة الشرق الأوسط وشمال أفريقيا."
+    },
+    "bio": {
+      "en": [
+        "My work ranges from a government legal-committee system and a healthcare experience platform to a marketplace, a community app and a real estate platform. I often work as the only designer on a product, so I carry it from requirements and user flows to a design system, final screens and developer handoff.",
+        "I came into design from science: I studied Microbiology and Chemistry, then learned UX through structured training, including the full Google UX Design Professional Certificate, before my first UX role. Since then I’ve kept learning, from front-end basics so I can work better with developers, to AI tools that speed up my work while the design decisions stay mine.",
+        "I’m Arabic native and work professionally in English."
+      ],
+      "ar": ["[Arabic bio to be written by Claude and reviewed by Dena: same four paragraphs, modern standard Arabic, feminine first person.]"]
+    },
+    "whatIDo": [
+      { "en": "Multi-role platforms and dashboards: permissions, data tables, charts, order and workflow tracking", "ar": "منصات ولوحات تحكم متعددة الأدوار: صلاحيات وجداول بيانات ورسوم بيانية وتتبع الطلبات وسير العمل" },
+      { "en": "Arabic-first design systems: Figma variables and tokens, documented components, RTL with English support", "ar": "أنظمة تصميم عربية أولاً: متغيّرات Figma ومكوّنات موثّقة ودعم RTL مع الإنجليزية" },
+      { "en": "Research and discovery: requirements analysis, competitor studies, interviews, personas, usability testing", "ar": "البحث والاستكشاف: تحليل المتطلبات ودراسة المنافسين والمقابلات والشخصيات واختبارات الاستخدام" },
+      { "en": "AI-assisted design: Figma Make prompts bound to design tokens, and design-to-code with Lovable and Codex", "ar": "التصميم بمساعدة الذكاء الاصطناعي: تعليمات Figma Make المرتبطة بمتغيّرات التصميم، والتحويل من التصميم إلى كود عبر Lovable وCodex" }
+    ],
+    "tools": ["Figma", "Figma Make", "Framer", "Lovable", "Codex", "Jira"],
+    "languages": { "en": "Arabic (native), English (professional working proficiency)", "ar": "العربية (اللغة الأم)، الإنجليزية (إتقان مهني)" }
+  },
+  "experience": [
+    {
+      "company": "AL Master", "logo": "/logos/almaster.svg",
+      "role": "Senior User Experience Designer", "period": "Feb 2026 – Present",
+      "summary": "Designing 3KEYS, a Saudi real estate platform, in Arabic (RTL) and English, from user flows to high-fidelity prototypes, with specifications and developer handoff.",
+      "projects": ["3keys"]
+    },
+    {
+      "company": "Mixed Miles (for Mihsad Company)", "logo": "/logos/mixed-miles.svg",
+      "role": "Product Designer", "period": "Jun 2026 – Present",
+      "summary": "Designed the MVP1 mobile app and its design system: semantic colour tokens, a type scale and 11 core components.",
+      "projects": ["mixed-miles"]
+    },
+    {
+      "company": "United Diamond Technology", "logo": "/logos/udt.svg",
+      "role": "Product Designer (part-time)", "period": "Dec 2023 – Present",
+      "summary": "PEIP, a healthcare platform with three roles and a variables-based design system, plus a working build made with AI tools; Smart Shopping, a retail app tested with users; a logistics platform with role-based dashboards; the Petarea admin panel.",
+      "projects": ["peip", "smart-shopping", "logistics", "petarea"]
+    },
+    {
+      "company": "ProCrew", "logo": "/logos/procrew.svg",
+      "role": "Senior UX/UI Designer", "period": "Mar 2025 – Feb 2026",
+      "summary": "Qa3aa, an event-hall marketplace; Mini Market and Glimsy, both live on the App Store; Wessam, a legal-services system for a Saudi government ministry, as the only designer in weekly sprints over 3.5 months.",
+      "projects": ["qa3aa", "mini-market", "glimsy", "wessam"]
+    },
+    {
+      "company": "Skills Bank Middle East", "logo": "/logos/skills-bank.svg",
+      "role": "Product Designer (Freelance)", "period": "May 2025 – Nov 2025",
+      "summary": "Designed the complete Skills Bank website in English and Arabic and worked with the developers through to launch.",
+      "projects": ["skills-bank"]
+    },
+    {
+      "company": "Blue Holding Co", "logo": "/logos/blue.svg",
+      "role": "UI/UX Designer", "period": "Oct 2022 – Nov 2023",
+      "summary": "Worked in a cross-functional team on Vocacy (all pages and Design System v1.0), Jeddahderm and Intelligencia, plus other client projects.",
+      "projects": ["vocacy", "jeddahderm", "intelligencia"]
+    },
+    {
+      "company": "Freelance", "logo": null,
+      "role": "UI/UX Designer", "period": "2020 – Present",
+      "summary": "Web and mobile design for international clients through Upwork and referrals.",
+      "projects": []
+    }
+  ],
+  "experienceNote": "Arabic: translate role titles and summaries; keep company and project names in English.",
+  "education": {
+    "degree": { "en": "B.Sc. in Microbiology and Chemistry, Damanhour University, 2014–2019, GPA 3.42", "ar": "بكالوريوس الميكروبيولوجي والكيمياء، جامعة دمنهور، ٢٠١٤–٢٠١٩، المعدل التراكمي 3.42" },
+    "intro": {
+      "en": "I came into design from science. I learned UX through structured training before my first UX role, then kept learning as my work grew: front-end basics to work better with developers, and AI to work faster without losing design judgment.",
+      "ar": "[Arabic version to be written]"
+    },
+    "stages": [
+      {
+        "stage": "Foundations · 2022–2023",
+        "items": [
+          "Google UX Design Professional Certificate (7 courses, completed Jan 2023)",
+          "CalArts (4 courses): UX Design Fundamentals; Web Design: Strategy and Information Architecture; Web Design: Wireframes to Prototypes; Visual Elements of User Interface Design",
+          "Meta: Principles of UX/UI Design",
+          "Guided project: Get Started with Figma"
+        ]
+      },
+      {
+        "stage": "Front-end · 2024",
+        "items": ["Meta: HTML and CSS in depth", "Meta: Introduction to Front-End Development", "Project: Build a Full Website using WordPress"]
+      },
+      {
+        "stage": "Going deeper · 2025",
+        "items": [
+          "Microsoft: Designing for User Experience (Feb 2025)",
+          "UX and AI (Dec 2025): Advanced UX Strategies for Product Managers; UX Design: Research, Prototyping, Accessible Interactions; GenAI for UX Designers; AI Foundations and Design Thinking"
+        ]
+      }
+    ],
+    "certificatesNote": "21 Coursera certificates in total. Verify links will be supplied as a CSV."
+  },
+  "contact": {
+    "headline": { "en": "Let’s talk.", "ar": "لنتحدث." },
+    "availability": {
+      "en": "Open to full-time roles. Remote first, happy to relocate, available to start immediately.",
+      "ar": "متاحة لوظائف بدوام كامل. أفضّل العمل عن بُعد، ومستعدة للانتقال، ويمكنني البدء فوراً."
+    },
+    "channels": ["email", "linkedin", "behance", "upwork", "cv"],
+    "note": "Do not show the phone number publicly."
+  },
+  "filters": [
+    { "id": "all", "en": "All", "ar": "الكل" },
+    { "id": "platforms", "en": "Platforms and dashboards", "ar": "منصات ولوحات تحكم" },
+    { "id": "mobile", "en": "Mobile apps", "ar": "تطبيقات جوال" },
+    { "id": "websites", "en": "Websites", "ar": "مواقع" },
+    { "id": "research", "en": "Research", "ar": "بحث" }
+  ],
+  "projects": [
+    {
+      "slug": "3keys", "order": 1, "featured": true, "category": ["platforms", "websites"],
+      "title": "3KEYS",
+      "oneLiner": { "en": "A luxury real estate marketplace where every contact tap becomes a lead.", "ar": "منصة عقارات فاخرة تتحوّل فيها كل نقرة تواصل إلى عميل محتمل." },
+      "business": "B2B & B2C", "industry": "Real estate marketplace", "company": "AL Master", "client": "Saudi real estate client",
+      "role": "Senior UX/UI Designer, end-to-end", "year": "2026", "duration": "2 months",
+      "status": "Live", "liveUrl": "https://3keysco.com/ar",
+      "figma": "https://www.figma.com/design/h82yyI3QrJtEbGenmJRE65/-3Keys-%7C-Webapp-project",
+      "caseStudy": "case_studies_first_three.md#3keys",
+      "coverImage": "/assets/aistudio/Brand_Identity_f9375508.png",
+      "coverAlt": {
+        "en": "3KEYS brand identity and real estate marketplace cover",
+        "ar": "غلاف الهوية البصرية ومنصة 3KEYS العقارية"
+      }
+    },
+    {
+      "slug": "wessam", "order": 2, "featured": true, "category": ["platforms"],
+      "title": "Wessam",
+      "oneLiner": { "en": "A legal-services system for a Saudi government ministry, where law firms compete and each role sees only its own work.", "ar": "نظام خدمات قانونية لوزارة سعودية، تتنافس فيه مكاتب المحاماة، ويرى كل دور عمله فقط." },
+      "business": "Government", "industry": "Legal services · multi-role", "company": "ProCrew", "client": "A Saudi government ministry",
+      "role": "Sole UX/UI Designer and Researcher", "year": "2025", "duration": "3.5 months, in weekly sprints",
+      "status": "Design handed over; implementation status not confirmed", "liveUrl": null,
+      "figma": "https://www.figma.com/design/5wu3B1u8xmmqnE5HXV0f2x/Wessam",
+      "caseStudy": "TO BE ADDED (draft exists in the chat)",
+      "coverImage": "/assets/aistudio/Wessam_Portfolio_Cover_bb27eac2.png",
+      "coverAlt": {
+        "en": "Wessam legal services and multi-role portal cover banner",
+        "ar": "غلاف بوابة وسام للخدمات القانونية متعددة الأدوار"
+      }
+    },
+    {
+      "slug": "mini-market", "order": 3, "featured": true, "category": ["mobile", "platforms"],
+      "title": "Mini Market",
+      "oneLiner": { "en": "A grocery app where customers and shop owners order and chat, with a dashboard for stock and expiry.", "ar": "تطبيق بقالة يطلب فيه العملاء ويتحدثون مع أصحاب المتاجر، مع لوحة لمتابعة المخزون وتواريخ الصلاحية." },
+      "business": "B2C", "industry": "Grocery e-commerce", "company": "ProCrew", "client": "Amami",
+      "role": "Sole UX/UI Product Designer", "year": "2025", "duration": "90 days",
+      "status": "Live on the iOS App Store", "liveUrl": "https://apps.apple.com/us/app/mini-market/id6758721103",
+      "figma": "https://www.figma.com/design/C9jAmnSxoB9JhnUNDXpBKo/Mini-Market-App---Dashboard",
+      "caseStudy": "case_studies_first_three.md#mini-market",
+      "coverImage": "/assets/aistudio/Cover_e6ead924.png",
+      "coverAlt": {
+        "en": "Mini Market e-commerce mobile app cover",
+        "ar": "غلاف تطبيق التجارة الإلكترونية Mini Market"
+      },
+      "doNotUse": "The Figma presentation shows 60% faster checkout, 95% user satisfaction and 3x order capacity. These are placeholders. Never show them."
+    },
+    {
+      "slug": "glimsy", "order": 4, "featured": false, "category": ["mobile"],
+      "title": "Glimsy",
+      "oneLiner": { "en": "An Arabic-first social app with feed, stories, communities, chat and calls.", "ar": "تطبيق اجتماعي عربي أولاً، فيه خلاصة وقصص ومجتمعات ومحادثات ومكالمات." },
+      "business": "B2C", "industry": "Social", "company": "ProCrew", "client": "Amami",
+      "role": "UX/UI Product Designer", "year": "2026", "duration": "3 weeks",
+      "status": "Live on App Store, Google Play and AppGallery", "liveUrl": "https://apps.apple.com/us/app/glimsy/id6760507522",
+      "figma": "https://www.figma.com/design/o5zJfYI1zdx7tu2v753Ueh/Glimsy-Mobile-Application",
+      "caseStudy": "TO BE ADDED",
+      "coverImage": "/assets/aistudio/Thumbnail__1__0b1cb075.jpg",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "Glimsy social mobile app cover banner",
+        "ar": "غلاف تطبيق التواصل الاجتماعي Glimsy"
+      }
+    },
+    {
+      "slug": "qa3aa", "order": 5, "featured": false, "category": ["platforms", "mobile"],
+      "title": "Qa3aa",
+      "oneLiner": { "en": "An event-hall marketplace with a customer app and dashboards for owners, providers and admin.", "ar": "سوق لقاعات المناسبات، بتطبيق للعملاء ولوحات تحكم للملّاك ومقدّمي الخدمات والمشرف." },
+      "business": "B2C & B2B", "industry": "Events marketplace", "company": "ProCrew", "client": "Amami",
+      "role": "Senior UX/UI Designer, end-to-end", "year": "2025", "duration": "Under 2 months",
+      "status": "Not live", "liveUrl": null,
+      "figma": "https://www.figma.com/design/blKzlDkbbD8K8xVIYZrBx0/Qa3aa-Application",
+      "caseStudy": "TO BE ADDED",
+      "coverImage": "/assets/aistudio/Wessam_Portfolio_Cover__1__f53b585a.png",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "Qa3aa wedding and event hall marketplace cover banner",
+        "ar": "غلاف منصة قاعة لحجز قاعات الأفراح والمناسبات"
+      }
+    },
+    {
+      "slug": "peip", "order": 6, "featured": false, "category": ["platforms"],
+      "title": "PEIP",
+      "oneLiner": { "en": "A healthcare feedback platform that collects patient feedback by AI call and SMS, with three user roles.", "ar": "منصة صحية تجمع آراء المرضى عبر مكالمات الذكاء الاصطناعي والرسائل، بثلاثة أدوار للمستخدمين." },
+      "business": "B2B · SaaS", "industry": "Healthcare", "company": "United Diamond Technology", "client": "A healthcare client (name not known)",
+      "role": "UX/UI Product Designer", "year": "2026", "duration": "1.5 months",
+      "status": "Design handed over to developers; I also made a working build with Lovable and Codex", "liveUrl": null,
+      "note": "A public working-build link exists but must not be shown until Dena confirms it contains no real data.",
+      "caseStudy": "TO BE ADDED",
+      "coverImage": "/assets/aistudio/Wessam_Portfolio_Cover__2__f0ce6671.png",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "PEIP Smart Patient Experience Platform cover banner",
+        "ar": "غلاف منصة PEIP الذكية لتجربة المرضى"
+      }
+    },
+    {
+      "slug": "mixed-miles", "order": 7, "featured": false, "category": ["mobile"],
+      "title": "Mixed Miles",
+      "oneLiner": { "en": "A membership app that connects expats through local events, gatherings and member discounts.", "ar": "تطبيق عضوية يربط المغتربين عبر الفعاليات المحلية واللقاءات وخصومات الأعضاء." },
+      "business": "B2C · Community", "industry": "Community and events", "company": "Mihsad Company (freelance)", "client": "Mihsad",
+      "role": "UX/UI Designer", "year": "2026", "duration": "1.5 months",
+      "status": "Design being finalised; not launched", "liveUrl": null,
+      "figma": "https://www.figma.com/design/8O8nSnn3TdSoBfXiLBXooE/Mixed-Miles-%E2%80%94-MVP1-Project",
+      "caseStudy": "case_studies_first_three.md#mixed-miles",
+      "coverImage": "/assets/aistudio/Wessam_Portfolio_Cover__3__f26a5561.png",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "Mixed Miles expat community and events app cover banner",
+        "ar": "غلاف تطبيق Mixed Miles لمجتمع المغتربين والفعاليات"
+      }
+    },
+    {
+      "slug": "skills-bank", "order": 8, "featured": false, "category": ["websites"],
+      "title": "Skills Bank",
+      "oneLiner": { "en": "A bilingual redesign for a corporate training company, with a bookable workshops calendar.", "ar": "إعادة تصميم ثنائية اللغة لشركة تدريب، مع تقويم ورش عمل قابل للحجز." },
+      "business": "B2B", "industry": "Training", "company": "Skills Bank Middle East (freelance)", "client": "Skills Bank",
+      "role": "Lead freelance UX/UI Designer", "year": "2025", "duration": "1 month",
+      "status": "Live", "liveUrl": "https://skillsbankme.com/",
+      "figma": "https://www.figma.com/design/ckk02Tp0CdldBpWYyFxZ4y/Skills-Bank--Website-Enhancement-UX",
+      "caseStudy": "TO BE ADDED",
+      "coverImage": "/assets/aistudio/cover__5__7a39f204.png",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "Skills Bank bilingual corporate training website cover banner",
+        "ar": "غلاف موقع Skills Bank ثنائي اللغة للتدريب المؤسسي"
+      }
+    },
+    {
+      "slug": "vocacy", "order": 9, "featured": false, "category": ["websites"],
+      "title": "Vocacy",
+      "oneLiner": { "en": "A corporate website for a talent and organisational-development company, built on a design system.", "ar": "موقع لشركة تطوير مواهب وتطوير مؤسسي، مبني على نظام تصميم." },
+      "business": "B2B", "industry": "Corporate L&D", "company": "Blue Holding", "client": "Vocacy",
+      "role": "UI Designer, in a team", "year": "2023", "duration": null,
+      "status": "Live", "liveUrl": "https://vocacy.co.uk",
+      "caseStudy": "TO BE ADDED",
+      "coverImage": "/assets/aistudio/Vocacy-Website_Homepage_0aac5831.jpg",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "Vocacy corporate talent development website cover banner",
+        "ar": "غلاف موقع Vocacy لتطوير المواهب والتطوير المؤسسي"
+      }
+    },
+    {
+      "slug": "smart-shopping", "order": 10, "featured": false, "category": ["mobile", "research"],
+      "title": "Smart Shopping",
+      "oneLiner": { "en": "A mall shopping app with offers, family safety, quizzes and in-mall search, tested with users.", "ar": "تطبيق للتسوق داخل المول يضم العروض وسلامة الأسرة والمسابقات والبحث داخل المول، واختُبر مع مستخدمين." },
+      "business": "B2C", "industry": "Retail", "company": "United Diamond Technology", "client": "United Diamond Technology",
+      "role": "UX/UI Product Designer", "year": "2024", "duration": "2 months",
+      "status": "Interactive prototype, tested with 3 to 5 users", "liveUrl": null,
+      "caseStudy": "TO BE ADDED"
+    },
+    {
+      "slug": "logistics", "order": 11, "featured": false, "category": ["platforms", "mobile", "websites"],
+      "title": "Global Logistics Platform",
+      "oneLiner": { "en": "A logistics platform with a landing page, a mobile app and dashboards for admin, transporter and customer.", "ar": "منصة لوجستية بصفحة تعريفية وتطبيق جوال ولوحات تحكم للمشرف والناقل والعميل." },
+      "business": "B2B", "industry": "Logistics", "company": "United Diamond Technology", "client": "Global Company",
+      "role": "UX/UI Designer, sole designer", "year": "2024", "duration": "4+ months",
+      "status": "Delivered to the client; no access to the final product", "liveUrl": null,
+      "figma": "https://www.figma.com/design/v6coHtYl33F823xjo97i6g/-logistics-Platform---App----Multi-dashsboards",
+      "caseStudy": "TO BE ADDED"
+    },
+    {
+      "slug": "petarea", "order": 12, "featured": false, "category": ["platforms"],
+      "title": "Petarea",
+      "oneLiner": { "en": "An admin panel for a pet-care and e-commerce app, with data tables, workflows and reusable components.", "ar": "لوحة إدارة لتطبيق رعاية الحيوانات الأليفة والتجارة الإلكترونية، بجداول بيانات وسير عمل ومكوّنات قابلة لإعادة الاستخدام." },
+      "business": "B2B · Admin", "industry": "Pet care and e-commerce", "company": "United Diamond Technology", "client": "Petarea",
+      "role": "UI/UX Designer", "year": "2024", "duration": null,
+      "status": "Design delivered; no public link", "liveUrl": null,
+      "figma": "https://www.figma.com/design/kJXJxvcJ7oOKOr0nPBWfdz/petarea-admin-panel",
+      "caseStudy": "TO BE ADDED"
+    },
+    {
+      "slug": "jeddahderm", "order": 13, "featured": false, "category": ["websites"],
+      "title": "Jeddah Dermatology & Cosmetics Conference",
+      "oneLiner": { "en": "The website of a medical conference, with a design system and three screen sizes.", "ar": "موقع مؤتمر طبي، بنظام تصميم وثلاثة أحجام شاشات." },
+      "business": "B2B · Events", "industry": "Medical events", "company": "Blue Holding", "client": "Jeddah Dermatology & Cosmetics Conference",
+      "role": "UI Designer, in a team", "year": "2023", "duration": null,
+      "status": "No public link", "liveUrl": null,
+      "figma": "https://www.figma.com/design/J2OvPjBRUcPs9h64WR0cJV",
+      "caseStudy": "TO BE ADDED"
+    },
+    {
+      "slug": "intelligencia", "order": 14, "featured": false, "category": ["websites"],
+      "title": "Intelligencia",
+      "oneLiner": { "en": "A corporate website for an IT solutions company, with responsive layouts and a design system.", "ar": "موقع شركة حلول تقنية، بتخطيطات متجاوبة ونظام تصميم." },
+      "business": "B2B", "industry": "IT solutions", "company": "Blue Holding", "client": "Intelligencia",
+      "role": "Junior UI/UX Designer, UX team", "year": "2023", "duration": null,
+      "status": "Implemented after handoff; no public link", "liveUrl": null,
+      "figma": "https://www.figma.com/design/YxlMCOYENhFnOIu9bQNtC9/intellgancia",
+      "caseStudy": "TO BE ADDED",
+      "coverImage": "/assets/aistudio/Intellgancia_UI_Presenationos_3255147f.jpg",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "Intelligencia corporate IT solutions website cover banner",
+        "ar": "غلاف موقع Intelligencia للحلول التقنية وتقنية المعلومات"
+      }
+    },
+    {
+      "slug": "banque-misr", "order": 15, "featured": false, "category": ["mobile", "research"],
+      "title": "Banque Misr",
+      "oneLiner": { "en": "A UX case study on a banking app’s money transfers, from research to a tested prototype.", "ar": "دراسة حالة UX حول تحويل الأموال في تطبيق بنكي، من البحث إلى نموذج أولي مُختبَر." },
+      "business": "B2C · Banking", "industry": "Banking", "company": "Design challenge (not affiliated with the bank)", "client": "Concept",
+      "role": "UX/UI Designer, full process", "year": "2022", "duration": null,
+      "status": "Concept, tested with 3 users", "liveUrl": null,
+      "caseStudy": "TO BE ADDED (usability details are being clarified)",
+      "coverImage": "/assets/aistudio/case_study_of_bank_misr__1__5be05a07.jpg",
+      "coverBorder": "light",
+      "coverAlt": {
+        "en": "Banque Misr mobile banking app UX case study cover banner",
+        "ar": "غلاف دراسة حالة تطبيق الإنترنت البنكي من بنك مصر"
+      }
+    }
+  ],
+  "assets": {
+    "logos": ["almaster", "mixed-miles", "udt", "procrew", "skills-bank", "blue", "3keys", "amami"],
+    "logoNote": "Blue, AL Master and 3KEYS logos are white on transparent: place them on dark tiles.",
+    "imageSlots": {
+      "per-case-study": ["hero", "problem-or-before", "decision-1", "decision-2", "decision-3", "flow", "design-system", "final-screens (3 to 6)"]
+    }
+  }
+}
