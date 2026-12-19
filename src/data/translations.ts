@@ -8,7 +8,7 @@ export const uiCopy = {
   sections: {
     selectedWorkEyebrow: { en: 'Selected work', ar: 'أعمال مختارة' },
     selectedWorkTitle: { en: 'Three products, structured from roles out.', ar: 'ثلاثة منتجات، بُنيت انطلاقاً من الأدوار.' },
-    moreWorkEyebrow: { en: 'Archive · 15 case studies', ar: 'الأرشيف · ١٥ دراسة حالة' },
+    moreWorkEyebrow: { en: 'Archive · 16 case studies', ar: 'الأرشيف · ١٦ دراسة حالة' },
     moreWorkTitle: { en: 'More work', ar: 'المزيد من الأعمال' },
     approachEyebrow: { en: 'Approach', ar: 'منهجية العمل' },
     approachTitle: { en: 'How complexity becomes clear.', ar: 'كيف يتحوّل التعقيد إلى وضوح.' },
@@ -52,7 +52,10 @@ export const uiCopy = {
     backToWork: { en: 'Back to all work', ar: 'العودة إلى كل الأعمال' },
     viewLive: { en: 'View live', ar: 'معاينة المنتج الحي' },
     metaClient: { en: 'Client', ar: 'العميل' },
+    metaBusiness: { en: 'Business', ar: 'النشاط' },
     metaRole: { en: 'My role', ar: 'دوري' },
+    metaPlatforms: { en: 'Platforms', ar: 'المنصات' },
+    metaScope: { en: 'Scope', ar: 'النطاق' },
     metaTimeline: { en: 'Timeline', ar: 'المدة الزمنية' },
     metaIndustry: { en: 'Industry', ar: 'المجال' },
     metaCompany: { en: 'Company', ar: 'الشركة' },
@@ -62,6 +65,7 @@ export const uiCopy = {
     calloutSystem: { en: 'System', ar: 'النظام' },
     theIdeaTitle: { en: 'The idea', ar: 'الفكرة الأساسية' },
     onThisPage: { en: 'On this page', ar: 'في هذه الصفحة' },
+    prevProject: { en: 'Previous project', ar: 'المشروع السابق' },
     nextProject: { en: 'Next project', ar: 'المشروع التالي' },
     toc: {
       context: { en: 'Context', ar: 'السياق' },
@@ -184,6 +188,7 @@ export const projectRoleAr: Record<string, string> = {
   'UI/UX Designer': 'مصممة UI/UX',
   'Junior UI/UX Designer, UX team': 'مصممة UI/UX مبتدئة ضمن فريق UX',
   'UX/UI Designer, full process': 'مصممة UX/UI، العملية الكاملة',
+  'Product Designer': 'مصممة منتجات رقمية',
 };
 
 export const projectIndustryAr: Record<string, string> = {
@@ -202,6 +207,7 @@ export const projectIndustryAr: Record<string, string> = {
   'Medical events': 'فعاليات ومؤتمرات طبية',
   'IT solutions': 'حلول تقنية المعلومات',
   Banking: 'الخدمات المصرفية',
+  'Procurement / E-Tendering': 'المشتريات والمناقصات الإلكترونية',
 };
 
 export const projectClientAr: Record<string, string> = {
@@ -218,6 +224,7 @@ export const projectClientAr: Record<string, string> = {
   'Jeddah Dermatology & Cosmetics Conference': 'مؤتمر جدة للأمراض الجلدية والتجميل',
   Intelligencia: 'Intelligencia',
   Concept: 'مشروع مفاهيمي',
+  Buyzo: 'Buyzo',
 };
 
 export const projectDurationAr: Record<string, string> = {
@@ -574,6 +581,134 @@ const detailedCaseStudies: Record<string, CaseStudyContent> = {
         { en: 'Final screen 01 · Events feed', ar: 'الشاشة النهائية ٠١ · خلاصة الفعاليات' },
         { en: 'Final screen 02 · Gathering details', ar: 'الشاشة النهائية ٠٢ · تفاصيل اللقاء' },
         { en: 'Final screen 03 · Member perks directory', ar: 'الشاشة النهائية ٠٣ · دليل خصومات الأعضاء' },
+      ],
+    },
+  },
+  buyzo: {
+    subtitle: {
+      en: 'Designing a Connected Tender Management Experience',
+      ar: 'تصميم تجربة متكاملة لإدارة المناقصات الإلكترونية',
+    },
+    metaOverrides: {
+      business: { en: 'B2B Procurement / E-Tendering', ar: 'المشتريات والمناقصات الإلكترونية B2B' },
+      role: { en: 'Product Designer', ar: 'مصممة منتجات رقمية' },
+      platforms: { en: 'Web Platform & Mobile Application', ar: 'منصة ويب وتطبيق جوال' },
+      scope: {
+        en: 'Product UX/UI Design, User Flows, Interface Design, Design System',
+        ar: 'تصميم تجربة وواجهة المنتج، تدفقات المستخدم، تصميم الواجهات، نظام التصميم',
+      },
+    },
+    callouts: {
+      pattern: {
+        en: 'Connected multi-role e-tendering lifecycle spanning discovery, authoring, inquiry, payment, proposal submission, and award.',
+        ar: 'دورة حياة مترابطة للمناقصات الإلكترونية متعددة الأدوار تشمل الاستكشاف والإنشاء والاستفسار والدفع وتقديم العروض والترسية.',
+      },
+      structure: {
+        en: 'Role-separated web workspaces paired with a focused mobile companion app for suppliers and individuals.',
+        ar: 'مساحات عمل ويب مفصولة حسب الدور مدعومة بتطبيق جوال مركّز للموردين والأفراد.',
+      },
+      system: {
+        en: 'Reusable design tokens and cross-platform UI primitives built for dense tables, statuses, and guided multi-step flows.',
+        ar: 'متغيّرات تصميم وعناصر قابلة لإعادة الاستخدام مصمّمة للجداول الكثيفة والحالات والتدفقات متعددة الخطوات.',
+      },
+    },
+    theIdea: {
+      en: 'A B2B e-tendering platform designed to connect issuing entities with suppliers through a structured digital journey — from tender discovery and participation to proposal submission, evaluation, and award.',
+      ar: 'منصة مناقصات إلكترونية B2B مصمّمة لربط الجهات الطارحة بالموردين عبر رحلة رقمية منظّمة — من استكشاف المناقصة والمشاركة حتى تقديم العروض والتقييم والترسية.',
+    },
+    sections: {
+      context: [
+        {
+          en: 'Buyzo brings issuing entities and suppliers together inside a single digital procurement ecosystem serving three primary user groups: organizations publishing tenders, supplier companies competing for opportunities, and individual professionals participating independently without a company account.',
+          ar: 'تجمع منصة Buyzo الجهات الطارحة والموردين في منظومة مشتريات رقمية واحدة تخدم ثلاث فئات رئيسية من المستخدمين: المؤسسات التي تطرح المناقصات، وشركات الموردين المتنافسة على الفرص، والمتخصصين الأفراد المشاركين بشكل مستقل.',
+        },
+        {
+          en: 'Rather than treating procurement as isolated forms, the platform structures every stage into a connected sequence spanning discovery, clarification, participation, compliant submission, evaluation, and timely updates across web and mobile.',
+          ar: 'بدلاً من التعامل مع المشتريات كنماذج متفرقة، تنظّم المنصة كل مرحلة ضمن تسلسل مترابط يشمل الاستكشاف والتوضيح والمشاركة والتقديم المطابق والتقييم والتحديثات الفورية عبر الويب والجوال.',
+        },
+      ],
+      research: [
+        {
+          en: 'Before designing screens, I mapped the distinct responsibilities, information needs, and decision checkpoints of every participant across the tender lifecycle to eliminate ambiguity between authoring and bidding.',
+          ar: 'قبل تصميم الشاشات، قمت برسم المسؤوليات واحتياجات المعلومات ونقاط القرار لكل مشارك عبر دورة حياة المناقصة لإزالة اللبس بين مهام الطرح ومهام التنافس.',
+        },
+      ],
+      approach: [
+        {
+          en: 'I approached Buyzo as a multi-role product ecosystem rather than a collection of independent screens. The design decisions focused on simplifying complex workflows, making important information easier to understand, and ensuring that actions remained contextual to each stage of the process.',
+          ar: 'تعاملت مع Buyzo كمنظومة منتج متعددة الأدوار وليس كمجموعة شاشات مستقلة. ركّزت قرارات التصميم على تبسيط التدفقات المعقّدة وجعل المعلومات المهمة أسهل للفهم وضمان بقاء الإجراءات مرتبطة بسياق كل مرحلة.',
+        },
+      ],
+      solution: [
+        {
+          en: 'A connected web and mobile experience: the web platform anchors complex tender authoring, compliance submissions, and proposal evaluation, while the mobile application keeps suppliers informed with discovery, quick inquiries, and deadline alerts.',
+          ar: 'تجربة ويب وجوال مترابطة: تحتضن منصة الويب مهام إنشاء المناقصات وتقديم الملفات وتقييم العروض، بينما يُبقي تطبيق الجوال الموردين على اطلاع عبر الاستكشاف والاستفسارات السريعة وتنبيهات المواعيد النهائية.',
+        },
+      ],
+      outcome: [
+        {
+          en: 'The resulting experience replaces fragmented manual coordination with a clear, role-aware digital tender lifecycle designed for speed, transparency, and procurement compliance.',
+          ar: 'تستبدل التجربة الناتجة التنسيق اليدوي المتفرّق بدورة حياة رقمية واضحة قائمة على الأدوار ومصمّمة للسرعة والشفافية والامتثال.',
+        },
+      ],
+      reflection: [
+        {
+          en: 'Designing Buyzo reinforced that complex B2B workflows rarely fail because a single button is hidden — they fail when too many roles, requirements, and lifecycle states compete for attention on the same screen.',
+          ar: 'أكّد تصميم Buyzo أن تدفقات B2B المعقّدة لا تفشل غالباً بسبب زر واحد مخفي، بل عندما تتنافس عدة أدوار ومتطلبات وحالات على انتباه المستخدم في الشاشة نفسها.',
+        },
+        {
+          en: 'Separating entity authoring from supplier participation, introducing reviewable AI-assisted extraction instead of opaque automation, and anchoring status and deadlines everywhere made a dense multi-platform system feel approachable and trustworthy.',
+          ar: 'إن فصل مهام الجهات الطارحة عن مشاركة الموردين، وتقديم الاستخراج بالذكاء الاصطناعي بشكل قابل للمراجعة بدلاً من الأتمتة المبهمة، وتثبيت الحالات والمواعيد في كل شاشة جعل نظاماً كثيفاً متعدد المنصات يبدو واضحاً وموثوقاً.',
+        },
+      ],
+    },
+    hasPerformanceMetrics: false,
+    outcomeNotice: {
+      en: 'These are intended product benefits based on the designed experience, not measured post-launch results.',
+      ar: 'هذه فوائد منتج مستهدفة مبنية على التجربة المصمّمة، وليست نتائج مقيسة بعد الإطلاق.',
+    },
+    imageCaptions: {
+      hero: {
+        en: 'Hero frame · Buyzo (Web Platform & Mobile App)',
+        ar: 'لقطة رئيسية · Buyzo (منصة الويب وتطبيق الجوال)',
+      },
+      problemOrBefore: {
+        en: 'Problem framing · Buyzo multi-role scope and tender ecosystem',
+        ar: 'تأطير المشكلة · نطاق Buyzo متعدد الأدوار ومنظومة المناقصات',
+      },
+      decision1: {
+        en: 'Decision 01 · Role-based product architecture',
+        ar: 'القرار ٠١ · معمارية منتج قائمة على الأدوار',
+      },
+      decision2: {
+        en: 'Decision 02 · Structured tender information & status visibility',
+        ar: 'القرار ٠٢ · هيكلة بيانات المناقصة ووضوح الحالات',
+      },
+      decision3: {
+        en: 'Decision 03 · AI-assisted tender creation & proposal submission',
+        ar: 'القرار ٠٣ · إنشاء المناقصات بالذكاء الاصطناعي وتقديم العروض',
+      },
+      flow: {
+        en: 'User flow · End-to-end tender lifecycle across web and mobile',
+        ar: 'تدفق المستخدم · دورة حياة المناقصة الكاملة عبر الويب والجوال',
+      },
+      designSystem: {
+        en: 'Design system · Reusable tokens and multi-platform UI primitives',
+        ar: 'نظام التصميم · المتغيّرات والعناصر القابلة لإعادة الاستخدام متعددة المنصات',
+      },
+      finalScreens: [
+        {
+          en: 'Final screen 01 · Buyzo web tender discovery & details',
+          ar: 'الشاشة النهائية ٠١ · استكشاف المناقصات وتفاصيلها على الويب',
+        },
+        {
+          en: 'Final screen 02 · AI-assisted tender creation & evaluation workspace',
+          ar: 'الشاشة النهائية ٠٢ · مساحة إنشاء المناقصات بالذكاء الاصطناعي والتقييم',
+        },
+        {
+          en: 'Final screen 03 · Buyzo supplier mobile application',
+          ar: 'الشاشة النهائية ٠٣ · تطبيق الموردين للجوال',
+        },
       ],
     },
   },

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Locale, ProjectItem } from '../data/types';
-import { getNextProject } from '../utils/portfolio';
+import { getNextProject, getPreviousProject } from '../utils/portfolio';
 import {
   getFinalMediaGallery,
   getMediaSlot,
@@ -21,6 +21,13 @@ import {
 } from '../data/translations';
 import { AnnotatedFigure } from './AnnotatedFigure';
 import { MediaLightbox } from './MediaLightbox';
+import {
+  BuyzoApproachExtras,
+  BuyzoContextExtras,
+  BuyzoOutcomeExtras,
+  BuyzoResearchExtras,
+  BuyzoSolutionExtras,
+} from './BuyzoRichSections';
 
 interface CaseStudyViewProps {
   project: ProjectItem;
@@ -51,6 +58,8 @@ export function CaseStudyView({
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const content = getCaseStudyContent(project);
+  const isBuyzo = project.slug === 'buyzo';
+  const prevProject = getPreviousProject(project.slug);
   const nextProject = getNextProject(project.slug);
   const allMedia = getProjectMedia(project.slug);
   const heroMedia = getMediaSlot(project.slug, 'hero');
@@ -141,9 +150,14 @@ export function CaseStudyView({
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-[70ch]">
-              <h1 className="font-editorial type-h1 tracking-tight font-medium text-[#0D0D0F] mb-6">
+              <h1 className="font-editorial type-h1 tracking-tight font-medium text-[#0D0D0F] mb-4">
                 {project.title}
               </h1>
+              {content.subtitle && (
+                <p className="font-editorial type-h3 text-[#0D0D0F]/85 mb-4 max-w-[60ch]">
+                  {bstring(content.subtitle, locale)}
+                </p>
+              )}
               <p className="text-lg sm:text-xl text-[#52525B] leading-relaxed max-w-[70ch]">
                 {bstring(project.oneLiner, locale)}
               </p>
@@ -181,30 +195,77 @@ export function CaseStudyView({
             data-testid="case-study-metadata"
             className="grid grid-cols-2 lg:grid-cols-4"
           >
-            <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7]">
-              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
-                {uiCopy.caseStudy.metaClient[locale]}
-              </dt>
-              <dd className="text-sm font-medium text-[#0D0D0F]">{clientLabel}</dd>
-            </div>
-            <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7]">
-              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
-                {uiCopy.caseStudy.metaRole[locale]}
-              </dt>
-              <dd className="text-sm font-medium text-[#0D0D0F]">{roleLabel}</dd>
-            </div>
-            <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7]">
-              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
-                {uiCopy.caseStudy.metaTimeline[locale]}
-              </dt>
-              <dd className="text-sm font-medium text-[#0D0D0F] tabular-nums">{timelineLabel}</dd>
-            </div>
-            <div className="py-6 ps-4 lg:ps-6">
-              <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
-                {uiCopy.caseStudy.metaIndustry[locale]}
-              </dt>
-              <dd className="text-sm font-medium text-[#0D0D0F]">{industryLabel}</dd>
-            </div>
+            {content.metaOverrides ? (
+              <>
+                <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaBusiness[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                    {content.metaOverrides.business
+                      ? bstring(content.metaOverrides.business, locale)
+                      : project.business}
+                  </dd>
+                </div>
+                <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaRole[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                    {content.metaOverrides.role
+                      ? bstring(content.metaOverrides.role, locale)
+                      : roleLabel}
+                  </dd>
+                </div>
+                <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaPlatforms[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                    {content.metaOverrides.platforms
+                      ? bstring(content.metaOverrides.platforms, locale)
+                      : industryLabel}
+                  </dd>
+                </div>
+                <div className="py-6 ps-4 lg:ps-6">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaScope[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                    {content.metaOverrides.scope
+                      ? bstring(content.metaOverrides.scope, locale)
+                      : timelineLabel}
+                  </dd>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaClient[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F]">{clientLabel}</dd>
+                </div>
+                <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaRole[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F]">{roleLabel}</dd>
+                </div>
+                <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaTimeline[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F] tabular-nums">{timelineLabel}</dd>
+                </div>
+                <div className="py-6 ps-4 lg:ps-6">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                    {uiCopy.caseStudy.metaIndustry[locale]}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#0D0D0F]">{industryLabel}</dd>
+                </div>
+              </>
+            )}
           </dl>
         </div>
       </section>
@@ -289,6 +350,7 @@ export function CaseStudyView({
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
                 </div>
+                {isBuyzo && <BuyzoContextExtras locale={locale} />}
                 {beforeMedia && (
                   <AnnotatedFigure
                     item={beforeMedia}
@@ -309,6 +371,7 @@ export function CaseStudyView({
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
                 </div>
+                {isBuyzo && <BuyzoResearchExtras locale={locale} />}
                 {decision1Media && (
                   <AnnotatedFigure
                     item={decision1Media}
@@ -330,17 +393,22 @@ export function CaseStudyView({
                   ))}
                 </div>
 
+                {isBuyzo && <BuyzoApproachExtras locale={locale} />}
+
                 {approachDecisions.length > 0 && (
                   <div
                     className={`grid grid-cols-1 ${
-                      approachDecisions.length > 1 ? 'md:grid-cols-2' : ''
-                    } gap-6 pt-2`}
+                      approachDecisions.length > 1
+                        ? 'md:grid-cols-2 md:grid-rows-[auto_auto_auto]'
+                        : ''
+                    } gap-x-6 gap-y-6 md:gap-y-0 pt-2`}
                   >
                     {approachDecisions.map((decisionItem) => (
                       <AnnotatedFigure
                         key={decisionItem.slot}
                         item={decisionItem}
                         locale={locale}
+                        alignSubgrid={approachDecisions.length > 1}
                         onOpenLightbox={handleOpenLightbox}
                       />
                     ))}
@@ -377,6 +445,8 @@ export function CaseStudyView({
                   />
                 )}
 
+                {isBuyzo && <BuyzoSolutionExtras locale={locale} />}
+
                 {finalGallery.length > 0 && (
                   <div
                     data-testid="final-screens-gallery"
@@ -404,6 +474,8 @@ export function CaseStudyView({
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
                 </div>
+
+                {isBuyzo && <BuyzoOutcomeExtras locale={locale} />}
 
                 {/* Honest outcome notice (zero invented metrics) */}
                 <div
@@ -438,36 +510,58 @@ export function CaseStudyView({
         </div>
       </section>
 
-      {/* Next Project Footer Strip */}
+      {/* Previous / Next Project Footer Strip */}
       <section className="border-t border-[#E4E4E7] bg-[#F7F7F7] py-14 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <p className="font-mono-label text-xs text-[#52525B] mb-2">
-              {uiCopy.caseStudy.nextProject[locale]}
-            </p>
-            <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
-              {nextProject.title}
-            </h2>
-            <p className="text-sm text-[#52525B] mt-2 max-w-[70ch]">
-              {bstring(nextProject.oneLiner, locale)}
-            </p>
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-8 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <p className="font-mono-label text-xs text-[#52525B] mb-2">
+                {uiCopy.caseStudy.nextProject[locale]}
+              </p>
+              <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                {nextProject.title}
+              </h2>
+              <p className="text-sm text-[#52525B] mt-2 max-w-[70ch]">
+                {bstring(nextProject.oneLiner, locale)}
+              </p>
+            </div>
+
+            <a
+              href={locale === 'ar' ? `/ar/work/${nextProject.slug}` : `/work/${nextProject.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenProject(nextProject.slug);
+              }}
+              data-testid="next-project-link"
+              className="group inline-flex items-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start sm:self-center min-h-[44px]"
+            >
+              <span>{uiCopy.cards.readCaseStudy[locale]}</span>
+              <ForwardArrow
+                className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
 
-          <a
-            href={locale === 'ar' ? `/ar/work/${nextProject.slug}` : `/work/${nextProject.slug}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenProject(nextProject.slug);
-            }}
-            data-testid="next-project-link"
-            className="group inline-flex items-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start sm:self-center min-h-[44px]"
-          >
-            <span>{uiCopy.cards.readCaseStudy[locale]}</span>
-            <ForwardArrow
-              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-              aria-hidden="true"
-            />
-          </a>
+          <div className="pt-6 border-t border-[#E4E4E7] flex flex-wrap items-center justify-between gap-4">
+            <a
+              href={locale === 'ar' ? `/ar/work/${prevProject.slug}` : `/work/${prevProject.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenProject(prevProject.slug);
+              }}
+              data-testid="prev-project-link"
+              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono-label text-[#52525B] hover:text-[#0D0D0F] transition-colors min-h-[44px]"
+            >
+              <BackArrow
+                className="w-3.5 h-3.5 transition-transform duration-150 group-hover:-translate-x-1 rtl:group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+              <span>
+                {uiCopy.caseStudy.prevProject[locale]}: {prevProject.title}
+              </span>
+            </a>
+          </div>
         </div>
       </section>
 

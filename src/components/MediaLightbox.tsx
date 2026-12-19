@@ -5,6 +5,7 @@ import type { ProjectMediaItem } from '../data/media';
 import { bstring, uiCopy } from '../data/translations';
 import { buildResponsiveSrcSet, hasProjectMediaFile } from '../utils/mediaAvailability';
 import { ArchitecturalFrame } from './ArchitecturalFrame';
+import { WessamPermissionsDiagram } from './WessamPermissionsDiagram';
 
 interface MediaLightboxProps {
   items: ProjectMediaItem[];
@@ -26,7 +27,7 @@ export function MediaLightbox({
 
   useEffect(() => {
     setImgError(false);
-  }, [activeItem?.slot, activeItem?.src]);
+  }, [activeItem?.slot, activeItem?.src, activeItem?.customSrc]);
 
   const activeIndex = activeItem
     ? items.findIndex((entry) => entry.slot === activeItem.slot)
@@ -71,7 +72,11 @@ export function MediaLightbox({
 
   if (!activeItem) return null;
 
-  const fileExists = hasProjectMediaFile(activeItem.src) && !imgError;
+  const useCustomDiagram = activeItem.diagramId === 'wessam-permissions';
+  const useCustomImage = Boolean(activeItem.customSrc) && !imgError;
+  const fileExists = useCustomImage || (hasProjectMediaFile(activeItem.src) && !imgError);
+  const resolvedSrc = useCustomImage ? activeItem.customSrc! : activeItem.src;
+  const isDarkSurface = activeItem.surfaceVariant === 'dark';
   const altText = bstring(activeItem.alt, locale);
   const captionText = bstring(activeItem.caption, locale);
   const decisionText = activeItem.decisionLabel
@@ -164,17 +169,45 @@ export function MediaLightbox({
         )}
 
         {/* Main Media Canvas */}
-        <div className="flex-1 overflow-auto bg-[#F7F7F7] flex items-center justify-center p-4 sm:p-6">
-          {fileExists ? (
+        <div
+          className={`flex-1 overflow-auto flex items-center justify-center p-4 sm:p-6 ${
+            isDarkSurface ? '' : 'bg-[#F7F7F7]'
+          }`}
+          style={
+            isDarkSurface
+              ? { backgroundColor: activeItem.surfaceBg ?? '#0B0B0D' }
+              : activeItem.surfaceBg
+                ? { backgroundColor: activeItem.surfaceBg }
+                : undefined
+          }
+        >
+          {useCustomDiagram ? (
+            <div className="w-full max-w-[920px] rounded-xl border border-[#E4E4E7] bg-white overflow-hidden">
+              <WessamPermissionsDiagram />
+            </div>
+          ) : fileExists ? (
             <img
-              src={activeItem.src}
-              srcSet={buildResponsiveSrcSet(activeItem.src)}
+              src={resolvedSrc}
+              srcSet={useCustomImage ? undefined : buildResponsiveSrcSet(activeItem.src)}
               sizes="90vw"
               width={activeItem.width}
               height={activeItem.height}
               alt={altText}
               onError={() => setImgError(true)}
-              className="max-w-full max-h-[68vh] w-auto h-auto object-contain border border-[#E4E4E7] bg-white"
+              className={`max-w-full max-h-[68vh] w-auto h-auto object-contain border ${
+                activeItem.brightnessClass ? `${activeItem.brightnessClass} ` : ''
+              }${
+                isDarkSurface
+                  ? `${activeItem.borderClass ? 'border-[#2E2C2A]' : 'border-[#27272A]'} ${decisionText ? '' : 'rounded-xl'}`
+                  : `border-[#E4E4E7] bg-white${activeItem.rounded ? ' rounded-xl' : ''}`
+              }`}
+              style={
+                isDarkSurface
+                  ? { backgroundColor: activeItem.surfaceBg ?? '#0B0B0D' }
+                  : activeItem.surfaceBg
+                    ? { backgroundColor: activeItem.surfaceBg }
+                    : undefined
+              }
             />
           ) : (
             <div className="w-full max-w-[820px]">

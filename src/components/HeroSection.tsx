@@ -5,6 +5,7 @@ import { portfolioData } from '../utils/portfolio';
 import { clampPointerToBounds, normalizePointerOffset } from '../utils/heroMotion';
 import { bstring } from '../data/translations';
 import { usePrefersReducedMotion } from './MotionPrimitives';
+import { HeroBackgroundField } from './HeroBackgroundField';
 import { HeroWireframeIllustration } from './HeroWireframeIllustration';
 
 interface HeroSectionProps {
@@ -149,34 +150,9 @@ export function HeroSection({ locale, onJumpToWork }: HeroSectionProps) {
       data-spotlight-active={prefersReduced ? 'reduced' : isPointerActive ? 'true' : 'false'}
       className="relative overflow-hidden hero-figma-grid border-b border-[#E4E4E7] touch-pan-y"
     >
-      {/* Illuminated & magnified Figma pixel grid revealed inside spotlight */}
-      <div
-        aria-hidden="true"
-        data-testid="hero-grid-illuminated"
-        className={`pointer-events-none absolute inset-0 z-[1] hero-figma-grid-illuminated transition-opacity duration-300 ${
-          prefersReduced ? 'opacity-50' : isPointerActive ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-
-      {/* Full-hero cursor-following Frosted Glass Spotlight Lens (static subtle sheen under reduced motion) */}
-      <div
-        aria-hidden="true"
-        data-testid="hero-glass-spotlight"
-        className={`pointer-events-none absolute top-0 left-0 z-[2] w-[300px] h-[300px] rounded-full transition-opacity duration-300 ${
-          prefersReduced ? 'opacity-70' : isPointerActive ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{
-          transform: prefersReduced
-            ? 'translate3d(calc(68% - 150px), calc(48% - 150px), 0)'
-            : 'translate3d(calc(var(--spotlight-x, 50%) - 150px), calc(var(--spotlight-y, 50%) - 150px), 0)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
-          background:
-            'radial-gradient(circle at 38% 35%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.34) 52%, rgba(255, 255, 255, 0.06) 82%, rgba(255, 255, 255, 0) 100%)',
-          border: '1px solid rgba(13, 13, 15, 0.08)',
-          boxShadow:
-            'inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 8px 32px rgba(13, 13, 15, 0.04)',
-        }}
+      <HeroBackgroundField
+        prefersReduced={prefersReduced}
+        isPointerActive={isPointerActive}
       />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-8 py-14 lg:py-24">

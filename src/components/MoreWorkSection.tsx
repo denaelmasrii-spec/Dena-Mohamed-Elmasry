@@ -15,6 +15,7 @@ import {
   uiCopy,
 } from '../data/translations';
 import { ProjectCoverMedia } from './ProjectCoverMedia';
+import { ProjectCursorCard } from './ProjectCursorCard';
 import { usePrefersReducedMotion } from './MotionPrimitives';
 
 interface MoreWorkSectionProps {
@@ -317,22 +318,35 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                   index={index}
                   prefersReduced={prefersReduced}
                 >
-                  <article className="group h-full border border-[#E4E4E7] hover:border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F] bg-white flex flex-col justify-between transition-all duration-200 hover:-translate-y-1">
+                  <ProjectCursorCard
+                    locale={locale}
+                    surface="light"
+                    className="group h-full border border-[#E4E4E7] hover:border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F] bg-white flex flex-col justify-between transition-all duration-200 hover:-translate-y-1"
+                  >
                     <div className="p-6 flex-1 flex flex-col">
                       {/* 1. Image area first (scales 1.03 on card hover) */}
-                      <ProjectCoverMedia
-                        project={project}
-                        locale={locale}
-                        variant="light"
-                        fallbackAspectClass="aspect-[4/3]"
-                        schematic={getCardSchematic(project)}
-                        slotLabel={String(project.order).padStart(2, '0')}
-                        caption={industryLabel}
-                        className="mb-6"
-                      />
+                      <a
+                        href={locale === 'ar' ? `/ar/work/${project.slug}` : `/work/${project.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onOpenCaseStudy(project.slug);
+                        }}
+                        aria-label={`${project.title} — ${uiCopy.cards.readCaseStudy[locale]}`}
+                        className="project-thumb-cursor-zone block mb-6"
+                      >
+                        <ProjectCoverMedia
+                          project={project}
+                          locale={locale}
+                          variant="light"
+                          fallbackAspectClass="aspect-[4/3]"
+                          schematic={getCardSchematic(project)}
+                          slotLabel={String(project.order).padStart(2, '0')}
+                          caption={industryLabel}
+                        />
+                      </a>
 
-                      {/* 2. Title */}
-                      <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F] tracking-tight mb-2">
+                      {/* 2. Editorial serif title */}
+                      <h3 className="font-card-editorial font-normal text-[26px] sm:text-[28px] leading-[1.12] tracking-[-0.015em] text-[#0D0D0F] mb-1.5">
                         <a
                           href={locale === 'ar' ? `/ar/work/${project.slug}` : `/work/${project.slug}`}
                           onClick={(e) => {
@@ -345,16 +359,16 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                         </a>
                       </h3>
 
-                      {/* 3. One-liner */}
-                      <p className="text-sm text-[#52525B] leading-relaxed max-w-[70ch] flex-1 mb-4">
-                        {bstring(project.oneLiner, locale)}
-                      </p>
-
-                      {/* 4. Small business tag and year */}
-                      <div className="flex items-center justify-between gap-2 text-xs font-mono-label text-[#52525B] pt-2">
-                        <span className="text-[#0D0D0F]">{project.business}</span>
+                      {/* 3. Category & year eyebrow directly beneath serif title */}
+                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-zinc-400 font-mono mb-3">
+                        <span>{project.business}</span>
                         <span className="tabular-nums">{project.year}</span>
                       </div>
+
+                      {/* 4. One-liner description */}
+                      <p className="font-sans text-[14px] text-zinc-600 leading-relaxed max-w-[70ch] flex-1">
+                        {bstring(project.oneLiner, locale)}
+                      </p>
                     </div>
 
                     {/* Card Footer CTA */}
@@ -379,7 +393,7 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                         </span>
                       )}
                     </div>
-                  </article>
+                  </ProjectCursorCard>
                 </ProgressiveCard>
               );
             })}

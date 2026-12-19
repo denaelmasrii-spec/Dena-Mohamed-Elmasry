@@ -5,11 +5,13 @@ import type { ProjectMediaItem } from '../data/media';
 import { bstring, uiCopy } from '../data/translations';
 import { buildResponsiveSrcSet, hasProjectMediaFile } from '../utils/mediaAvailability';
 import { ArchitecturalFrame } from './ArchitecturalFrame';
+import { WessamPermissionsDiagram } from './WessamPermissionsDiagram';
 
 interface AnnotatedFigureProps {
   item: ProjectMediaItem;
   locale: Locale;
   eager?: boolean;
+  alignSubgrid?: boolean;
   onOpenLightbox: (item: ProjectMediaItem, triggerEl: HTMLButtonElement | null) => void;
   className?: string;
 }
@@ -22,19 +24,31 @@ export function AnnotatedFigure({
   item,
   locale,
   eager = false,
+  alignSubgrid = false,
   onOpenLightbox,
   className = '',
 }: AnnotatedFigureProps) {
   const [imgError, setImgError] = useState(false);
 
-  const fileExists = hasProjectMediaFile(item.src) && !imgError;
+  const useCustomDiagram = item.diagramId === 'wessam-permissions';
+  const useCustomImage = Boolean(item.customSrc) && !imgError;
+  const fileExists = useCustomImage || (hasProjectMediaFile(item.src) && !imgError);
+  const resolvedSrc = useCustomImage ? item.customSrc! : item.src;
+  const isDarkSurface = item.surfaceVariant === 'dark';
   const altText = bstring(item.alt, locale);
   const captionText = bstring(item.caption, locale);
   const decisionText = item.decisionLabel ? bstring(item.decisionLabel, locale) : null;
   const ArrowIcon = locale === 'ar' ? ArrowLeft : ArrowRight;
 
   return (
-    <figure className={`flex flex-col ${className}`} data-slot={item.slot}>
+    <figure
+      className={`${
+        alignSubgrid
+          ? 'flex flex-col md:row-span-3 md:grid md:grid-rows-subgrid'
+          : 'flex flex-col'
+      } ${className}`}
+      data-slot={item.slot}
+    >
       {/* Optional top decision annotation: one arrow and one short sentence */}
       {decisionText && (
         <div
@@ -50,17 +64,35 @@ export function AnnotatedFigure({
         type="button"
         onClick={(e) => onOpenLightbox(item, e.currentTarget)}
         aria-label={`${uiCopy.caseStudy.lightbox.openLabel[locale]}: ${captionText}`}
-        className={`group relative block w-full text-start overflow-hidden border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#0D0D0F] cursor-zoom-in min-h-[44px] ${
-          decisionText
-            ? 'border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F]'
-            : 'border-[#E4E4E7] hover:border-[#0D0D0F]'
-        } bg-[#F7F7F7]`}
-        style={{ aspectRatio: `${item.width} / ${item.height}` }}
+        data-testid={`case-study-figure-${item.slot}`}
+        className={`group relative block w-full p-0 text-start overflow-hidden border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#0D0D0F] cursor-zoom-in min-h-[44px] ${
+          isDarkSurface
+            ? decisionText
+              ? 'border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F]'
+              : `rounded-xl ${item.borderClass ?? 'border-[#27272A] hover:border-zinc-500'}`
+            : item.surfaceVariant === 'light'
+              ? `${item.rounded ? 'rounded-xl ' : ''}border-[#E4E4E7] hover:border-[#0D0D0F] ${useCustomDiagram ? 'bg-white' : 'bg-[#F7F7F7]'}`
+              : decisionText
+                ? 'border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F] bg-[#F7F7F7]'
+                : 'border-[#E4E4E7] hover:border-[#0D0D0F] bg-[#F7F7F7]'
+        }`}
+        style={{
+          ...(useCustomDiagram ? {} : { aspectRatio: `${item.width} / ${item.height}` }),
+          ...(isDarkSurface
+            ? { backgroundColor: item.surfaceBg ?? '#0B0B0D' }
+            : item.surfaceBg
+              ? { backgroundColor: item.surfaceBg }
+              : {}),
+        }}
       >
-        {fileExists ? (
+        {useCustomDiagram ? (
+          <div className="w-full md:aspect-[16/9] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+            <WessamPermissionsDiagram />
+          </div>
+        ) : fileExists ? (
           <img
-            src={item.src}
-            srcSet={buildResponsiveSrcSet(item.src)}
+            src={resolvedSrc}
+            srcSet={useCustomImage ? undefined : buildResponsiveSrcSet(item.src)}
             sizes={
               item.slot.startsWith('final-')
                 ? '(max-width: 767px) 100vw, 33vw'
@@ -72,7 +104,37 @@ export function AnnotatedFigure({
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+            className={`w-full h-full ${
+              item.imageFit === 'contain'
+                ? item.surfaceBg === '#F8FAFC'
+                  ? `object-contain bg-[#F8FAFC] ${item.imagePaddingClass ?? 'p-4'}`
+                  : item.surfaceBg === '#FAF5FA'
+                    ? `object-contain bg-[#FAF5FA] ${item.imagePaddingClass ?? 'p-0'}`
+                    : item.surfaceBg === '#FAF4EE'
+                      ? `object-contain bg-[#FAF4EE] ${item.imagePaddingClass ?? 'p-0'}`
+                      : item.surfaceBg === '#F8F7FC'
+                        ? 'object-contain bg-[#F8F7FC] p-3'
+                        : item.surfaceBg === '#FAF9F6'
+                          ? 'object-contain bg-[#FAF9F6] p-3'
+                          : item.surfaceBg === '#F8F7F3'
+                            ? 'object-contain bg-[#F8F7F3] p-0'
+                            : item.surfaceBg === '#F3F2F8'
+                              ? 'object-contain bg-[#F3F2F8] p-0'
+                              : 'object-contain bg-[#F4F7F5] p-2'
+                : 'object-cover object-center'
+            } ${item.brightnessClass ? `${item.brightnessClass} ` : ''}${
+              isDarkSurface
+                ? `${decisionText ? '' : 'rounded-xl '}transition-transform duration-500 ${
+                    item.hoverScale === '1.03'
+                      ? 'group-hover:scale-[1.03]'
+                      : 'ease-out group-hover:scale-[1.02]'
+                  }`
+                : item.surfaceVariant === 'light'
+                  ? `${item.rounded ? 'rounded-xl ' : ''}transition-transform duration-500 ease-out ${
+                      item.hoverScale === '1.03' ? 'group-hover:scale-[1.03]' : 'group-hover:scale-[1.02]'
+                    }`
+                  : 'transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]'
+            }`}
           />
         ) : (
           <div className="w-full h-full">
@@ -93,7 +155,13 @@ export function AnnotatedFigure({
         {/* Subtle corner expand cue */}
         <span
           aria-hidden="true"
-          className="absolute top-3 end-3 inline-flex items-center justify-center w-8 h-8 bg-white/90 border border-[#E4E4E7] text-[#0D0D0F] opacity-80 group-hover:opacity-100 group-hover:border-[#0D0D0F] transition-all duration-150"
+          className={`absolute top-3 end-3 inline-flex items-center justify-center w-8 h-8 border transition-all duration-150 ${
+            isDarkSurface
+              ? 'rounded-lg bg-[#141417]/85 border-[#27272A] text-white backdrop-blur-sm opacity-85 group-hover:opacity-100 group-hover:border-white/50'
+              : item.expandBackdrop === 'frosted'
+                ? `${item.rounded ? 'rounded-lg ' : ''}bg-white/90 backdrop-blur-sm border-zinc-200 shadow-sm text-[#0D0D0F] opacity-90 group-hover:opacity-100 group-hover:border-[#0D0D0F]`
+                : `${item.rounded ? 'rounded-lg ' : ''}bg-white/90 border-[#E4E4E7] text-[#0D0D0F] opacity-80 group-hover:opacity-100 group-hover:border-[#0D0D0F]`
+          }`}
         >
           <Expand className="w-3.5 h-3.5" />
         </span>

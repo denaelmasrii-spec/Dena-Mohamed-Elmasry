@@ -45,6 +45,7 @@ export interface ProjectItem {
   liveUrl: string | null;
   figma?: string;
   caseStudy: string;
+  thumbnailImage?: string;
   coverImage?: string;
   coverAlt?: BilingualString;
   coverBorder?: 'light' | 'dark';
@@ -74,6 +75,13 @@ export interface ApproachItem {
 }
 
 export interface CaseStudyContent {
+  subtitle?: BilingualString;
+  metaOverrides?: {
+    business?: BilingualString;
+    role?: BilingualString;
+    platforms?: BilingualString;
+    scope?: BilingualString;
+  };
   callouts: {
     pattern: BilingualString;
     structure: BilingualString;

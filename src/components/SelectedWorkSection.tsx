@@ -11,6 +11,7 @@ import {
   uiCopy,
 } from '../data/translations';
 import { ProjectCoverMedia } from './ProjectCoverMedia';
+import { ProjectCursorCard } from './ProjectCursorCard';
 import { Reveal } from './MotionPrimitives';
 
 interface SelectedWorkSectionProps {
@@ -56,40 +57,63 @@ export function SelectedWorkSection({
 
             return (
               <Reveal key={project.slug} delay={index * 0.08}>
-                <article className="group border border-[#27272A] bg-[#141417] hover:border-white hover:ring-1 hover:ring-white/60 transition-all duration-200 hover:-translate-y-1">
+                <ProjectCursorCard
+                  locale={locale}
+                  surface="dark"
+                  className="group border border-[#27272A] bg-[#141417] hover:border-white hover:ring-1 hover:ring-white/60 transition-all duration-200 hover:-translate-y-1"
+                >
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     {/* Media Slot */}
                     <div className="lg:col-span-6 p-6 border-b lg:border-b-0 lg:border-e border-[#27272A] flex items-center">
-                      <ProjectCoverMedia
-                        project={project}
-                        locale={locale}
-                        variant="dark"
-                        size="lg"
-                        fallbackAspectClass="aspect-[16/10]"
-                        schematic={getSchematicForProject(project.slug)}
-                        slotLabel={`0${index + 1} · ${project.year}`}
-                        caption={`${project.title} — ${industryLabel}`}
-                        className="w-full"
-                      />
+                      <a
+                        href={locale === 'ar' ? `/ar/work/${project.slug}` : `/work/${project.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onOpenCaseStudy(project.slug);
+                        }}
+                        aria-label={`${project.title} — ${uiCopy.cards.readCaseStudy[locale]}`}
+                        className="project-thumb-cursor-zone block w-full"
+                      >
+                        <ProjectCoverMedia
+                          project={project}
+                          locale={locale}
+                          variant="dark"
+                          size="lg"
+                          fallbackAspectClass="aspect-[16/10]"
+                          schematic={getSchematicForProject(project.slug)}
+                          slotLabel={`0${index + 1} · ${project.year}`}
+                          caption={`${project.title} — ${industryLabel}`}
+                          className="w-full"
+                        />
+                      </a>
                     </div>
 
                     {/* Content */}
                     <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
                       <div>
-                        {/* Unboxed metadata with typographic separators */}
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-label text-[#A1A1AA] mb-4">
-                          <span className="text-white">{project.business}</span>
+                        <h3 className="font-card-editorial font-normal text-[34px] leading-[1.08] tracking-[-0.015em] text-white mb-2.5">
+                          <a
+                            href={locale === 'ar' ? `/ar/work/${project.slug}` : `/work/${project.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onOpenCaseStudy(project.slug);
+                            }}
+                            className="hover:underline underline-offset-4 decoration-zinc-600 hover:decoration-white transition-colors"
+                          >
+                            {project.title}
+                          </a>
+                        </h3>
+
+                        {/* Metadata eyebrow directly beneath editorial serif title */}
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-wider font-mono text-zinc-400 mb-4">
+                          <span>{project.business}</span>
                           <span aria-hidden="true">·</span>
                           <span>{industryLabel}</span>
                           <span aria-hidden="true">·</span>
                           <span>{project.company}</span>
                         </div>
 
-                        <h3 className="font-editorial type-h3 font-medium text-white tracking-tight mb-4">
-                          {project.title}
-                        </h3>
-
-                        <p className="text-base text-zinc-300 leading-relaxed max-w-[70ch] mb-6">
+                        <p className="font-sans text-[14px] text-zinc-300 leading-relaxed max-w-[70ch] mb-6">
                           {bstring(project.oneLiner, locale)}
                         </p>
 
@@ -124,7 +148,7 @@ export function SelectedWorkSection({
                       </div>
                     </div>
                   </div>
-                </article>
+                </ProjectCursorCard>
               </Reveal>
             );
           })}
