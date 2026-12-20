@@ -346,7 +346,7 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                           project={project}
                           locale={locale}
                           variant="light"
-                          fallbackAspectClass="aspect-[4/3]"
+                          fallbackAspectClass="aspect-[16/9]"
                           schematic={getCardSchematic(project)}
                           slotLabel={String(project.order).padStart(2, '0')}
                           caption={industryLabel}

@@ -95,7 +95,7 @@ export function SelectedWorkSection({
                           locale={locale}
                           variant="dark"
                           size="lg"
-                          fallbackAspectClass="aspect-[16/10]"
+                          fallbackAspectClass="aspect-[16/9]"
                           schematic={getSchematicForProject(project.slug)}
                           slotLabel={`0${index + 1} · ${project.year}`}
                           caption={`${project.title} — ${industryLabel}`}
