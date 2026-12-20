@@ -38,7 +38,7 @@
       "behance": "https://www.behance.net/Denaelmasrii",
       "upwork": "https://www.upwork.com/freelancers/~014314401cdfab530f"
     },
-    "cv": "https://drive.google.com/file/d/1qk5nKmjCWOCHn84xSRiZ29JJmS817OJ2/view?usp=sharing",
+    "cv": "/Dena_Elmasry_CV.pdf",
     "photo": "/dena.jpg"
   },
   "nav": {
@@ -106,7 +106,7 @@
       "secondary": {
         "en": "Download CV",
         "ar": "تحميل السيرة الذاتية",
-        "target": "https://drive.google.com/file/d/1qk5nKmjCWOCHn84xSRiZ29JJmS817OJ2/view?usp=sharing"
+        "target": "/Dena_Elmasry_CV.pdf"
       }
     },
     "diagram": {

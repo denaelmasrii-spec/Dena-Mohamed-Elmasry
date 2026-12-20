@@ -98,18 +98,18 @@ export function GlanceStrip({ locale }: GlanceStripProps) {
       data-testid="glance-strip"
       data-triggered={hasTriggered ? 'true' : 'false'}
       aria-label={locale === 'en' ? 'At a glance' : 'نظرة سريعة'}
-      className="bg-[#F7F7F7] border-b border-[#E4E4E7]"
+      className="bg-[#F7F7F7] dark:bg-[#121215] border-b border-[#E4E4E7] dark:border-[#27272A] transition-colors duration-300"
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {portfolioData.glance.map((item, index) => {
             const borderClasses =
               index === 0
-                ? 'py-8 lg:py-10 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7]'
+                ? 'py-8 lg:py-10 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7] dark:border-[#27272A]'
                 : index === 1
-                ? 'py-8 lg:py-10 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7]'
+                ? 'py-8 lg:py-10 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7] dark:border-[#27272A]'
                 : index === 2
-                ? 'py-8 lg:py-10 pe-4 lg:px-6 border-e border-[#E4E4E7]'
+                ? 'py-8 lg:py-10 pe-4 lg:px-6 border-e border-[#E4E4E7] dark:border-[#27272A]'
                 : 'py-8 lg:py-10 ps-4 lg:ps-6';
 
             const rawValue = bstring(item.value, locale);
@@ -139,7 +139,7 @@ export function GlanceStrip({ locale }: GlanceStripProps) {
                 {parsed.kind === 'numeric' ? (
                   <div
                     data-testid={`glance-value-${index}`}
-                    className="font-editorial type-h2 font-medium tracking-tight text-[#0D0D0F] tabular-nums mb-2"
+                    className="font-editorial type-h2 font-medium tracking-tight text-[#0D0D0F] dark:text-[#F4F4F5] tabular-nums mb-2 transition-colors duration-300"
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     <span
@@ -166,7 +166,7 @@ export function GlanceStrip({ locale }: GlanceStripProps) {
                   <div
                     dir="ltr"
                     data-testid={`glance-value-${index}`}
-                    className="font-editorial type-h2 font-medium tracking-tight text-[#0D0D0F] tabular-nums mb-2 inline-flex items-center gap-2.5"
+                    className="font-editorial type-h2 font-medium tracking-tight text-[#0D0D0F] dark:text-[#F4F4F5] tabular-nums mb-2 inline-flex items-center gap-2.5 transition-colors duration-300"
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     <span
@@ -232,7 +232,7 @@ export function GlanceStrip({ locale }: GlanceStripProps) {
                   </div>
                 )}
 
-                <p className="text-sm text-[#52525B] leading-snug max-w-[32ch]">
+                <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-snug max-w-[32ch] transition-colors duration-300">
                   {bstring(item.label, locale)}
                 </p>
               </div>

@@ -26,7 +26,7 @@ export function ArchitecturalFrame({
   const isDark = variant === 'dark';
   const bgClass = isDark
     ? 'bg-[#18181B] border-[#27272A] text-[#A1A1AA]'
-    : 'bg-[#F7F7F7] border-[#E4E4E7] text-[#52525B]';
+    : 'bg-[#F7F7F7] dark:bg-[#121215] border-[#E4E4E7] dark:border-[#27272A] text-[#52525B] dark:text-[#A1A1AA]';
   const gridClass = isDark ? 'arch-grid-dark' : 'arch-grid';
   const strokeColor = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(13,13,15,0.22)';
   const subtleFill = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(13,13,15,0.05)';

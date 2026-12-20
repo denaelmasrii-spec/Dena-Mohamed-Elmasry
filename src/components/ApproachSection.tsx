@@ -311,7 +311,7 @@ function LuminousDiagramCard({ index }: { index: number }) {
         e.currentTarget.style.setProperty('--spotlight-x', '50%');
         e.currentTarget.style.setProperty('--spotlight-y', '50%');
       }}
-      className="approach-diagram-card group relative overflow-hidden mb-6 bg-[#141417] border border-[#27272A] p-4"
+      className="approach-diagram-card group relative overflow-hidden mb-6 bg-[#141417] dark:bg-[#121215] border border-[#27272A] p-4"
     >
       {/* Subtle ambient idle glow + cursor-tracking radial spotlight */}
       <div
@@ -339,7 +339,7 @@ export function ApproachSection({ locale }: ApproachSectionProps) {
   return (
     <section
       id="approach"
-      className="dark-section bg-[#0D0D0F] text-white py-14 lg:py-24 border-b border-[#27272A]"
+      className="dark-section bg-[#0D0D0F] dark:bg-[#0B0B0D] text-white dark:text-[#F4F4F5] py-14 lg:py-24 border-b border-[#27272A] transition-colors duration-300"
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
         <Reveal className="mb-12 max-w-[70ch]">

@@ -129,8 +129,8 @@ export function ProjectCursorCard({
           style={{ transform: 'translate3d(-999px, -999px, 0) translate(-50%, -50%)' }}
         >
           <span
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0D0D0F] text-white px-4 py-2 text-[12px] font-medium tracking-tight shadow-lg shadow-black/20 transition-all duration-200 ease-out ${
-              surface === 'dark' ? 'ring-1 ring-white/20' : ''
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] px-4 py-2 text-[12px] font-medium tracking-tight shadow-lg shadow-black/20 dark:shadow-black/50 transition-all duration-200 ease-out ${
+              surface === 'dark' ? 'ring-1 ring-white/20 dark:ring-black/15' : ''
             } ${isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.85]'}`}
           >
             <span>{label}</span>

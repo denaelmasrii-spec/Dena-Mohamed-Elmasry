@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg-primary: #FFFFFF;
@@ -14,6 +15,7 @@
   --border-inverse: #27272A;
 
   --font-serif: "Fraunces", Georgia, serif;
+  --font-newsreader: "Newsreader", Georgia, serif;
   --font-card-serif: "Instrument Serif", "Newsreader", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -40,6 +42,12 @@
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  html.dark {
+    background-color: #0B0B0D;
+    color: #F4F4F5;
   }
 
   html[lang="ar"] {
@@ -68,8 +76,9 @@
     outline-offset: 3px;
   }
 
+  .dark :focus-visible,
   .dark-section :focus-visible {
-    outline-color: #FFFFFF;
+    outline-color: #F4F4F5;
   }
 }
 
@@ -86,8 +95,14 @@ html[lang="ar"] li {
   font-family: var(--font-card-serif);
 }
 
+.font-newsreader {
+  font-family: var(--font-newsreader);
+  font-optical-sizing: auto;
+}
+
 html[lang="ar"] .font-editorial,
-html[lang="ar"] .font-card-editorial {
+html[lang="ar"] .font-card-editorial,
+html[lang="ar"] .font-newsreader {
   font-family: var(--font-ar-serif);
   line-height: 1.32;
 }
@@ -137,10 +152,11 @@ html[lang="ar"] .font-card-editorial {
   background-size: 24px 24px;
 }
 
+.dark .arch-grid,
 .arch-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -149,9 +165,18 @@ html[lang="ar"] .font-card-editorial {
   background-size: 16px 16px;
 }
 
-/* Pure white base canvas for the Hero section */
+.dark .wessam-dot-grid {
+  background-image: radial-gradient(#27272A 1px, transparent 1px);
+}
+
+/* Base canvas for the Hero section */
 .hero-figma-grid {
   background-color: #FFFFFF;
+  transition: background-color 300ms ease;
+}
+
+.dark .hero-figma-grid {
+  background-color: #0B0B0D;
 }
 
 /* Subtle animated 24px x 24px Figma canvas pixel grid */
@@ -171,6 +196,12 @@ html[lang="ar"] .font-card-editorial {
   background-size: 24px 24px;
   animation: hero-grid-drift 20s linear infinite;
   will-change: transform;
+}
+
+.dark .hero-grid-drift-layer {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 
 /* Ambient softly floating monochrome radial gradient glow */
@@ -223,6 +254,13 @@ html[lang="ar"] .font-card-editorial {
     rgba(0, 0, 0, 0.6) 55%,
     rgba(0, 0, 0, 0) 100%
   );
+}
+
+.dark .hero-figma-grid-illuminated {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.24) 1.2px, transparent 1.2px);
 }
 
 /* Luminous monochrome (+) crosshair & 4-point sparkle twinkle animation */
@@ -296,6 +334,54 @@ html[lang="ar"] .font-card-editorial {
     stroke-dashoffset: 0 !important;
     animation: none !important;
   }
+  .figma-caret,
+  .figma-dev-orbit {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes figma-caret-blink {
+  0%, 48% {
+    border-color: #0D0D0F;
+  }
+  52%, 100% {
+    border-color: transparent;
+  }
+}
+
+@keyframes figma-caret-blink-dark {
+  0%, 48% {
+    border-color: #F4F4F5;
+  }
+  52%, 100% {
+    border-color: transparent;
+  }
+}
+
+.figma-caret {
+  animation: figma-caret-blink 1.05s steps(1, end) infinite;
+}
+
+.dark .figma-caret {
+  animation: figma-caret-blink-dark 1.05s steps(1, end) infinite;
+}
+
+@keyframes figma-dev-orbit {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(6px, -8px, 0);
+  }
+  66% {
+    transform: translate3d(-4px, 7px, 0);
+  }
+}
+
+.figma-dev-orbit {
+  animation: figma-dev-orbit 6.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Approach Section: Luminous dark glass cards & animated monochrome SVG schematics */

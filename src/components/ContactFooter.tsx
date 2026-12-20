@@ -37,7 +37,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
   return (
     <footer
       id="contact"
-      className="dark-section bg-[#0D0D0F] text-white pt-14 lg:pt-24 pb-12"
+      className="dark-section bg-[#0D0D0F] dark:bg-[#0B0B0D] text-white dark:text-[#F4F4F5] pt-14 lg:pt-24 pb-4 sm:pb-6 overflow-x-clip transition-colors duration-300"
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#27272A]">
@@ -78,8 +78,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
 
               <a
                 href={person.cv}
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Dena_Elmasry_CV.pdf"
                 className="inline-flex items-center justify-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-white/40 hover:border-white hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap min-h-[44px]"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -114,10 +113,35 @@ export function ContactFooter({ locale }: ContactFooterProps) {
           </div>
         </Reveal>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#A1A1AA]">
+        <div className="pt-8 pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#A1A1AA]">
           <p>{uiCopy.contact.copyright[locale]}</p>
           <p className="font-mono-label">{bstring(person.location, locale)}</p>
         </div>
+      </div>
+
+      {/* Oversized interactive monochrome footer wordmark */}
+      <div
+        dir="ltr"
+        aria-hidden="true"
+        data-testid="footer-wordmark"
+        className="w-full max-w-[1200px] mx-auto px-6 sm:px-8 pt-4 sm:pt-8 pb-3 sm:pb-5 overflow-hidden"
+      >
+        <p className="font-sans font-bold uppercase leading-[0.88] tracking-[-0.02em] select-none w-full flex justify-between items-baseline whitespace-nowrap text-[clamp(2rem,8.4vw,7.4rem)]">
+          {'DENA ELMASRY'.split('').map((char, idx) =>
+            char === ' ' ? (
+              <span key={`space-${idx}`} className="inline-block w-[0.22em] shrink-0">
+                {'\u00A0'}
+              </span>
+            ) : (
+              <span
+                key={`${char}-${idx}`}
+                className="inline-block text-zinc-800/90 hover:text-white hover:drop-shadow-[0_0_16px_rgba(255,255,255,0.25)] transition-[color,filter] duration-200 ease-out cursor-default"
+              >
+                {char}
+              </span>
+            )
+          )}
+        </p>
       </div>
     </footer>
   );

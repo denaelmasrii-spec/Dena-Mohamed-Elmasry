@@ -50,7 +50,7 @@ export function ScrollProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 inset-x-0 h-[2px] bg-[#0D0D0F] ltr:origin-left rtl:origin-right z-50 pointer-events-none transition-transform duration-75 ease-out"
+      className="fixed top-0 inset-x-0 h-[2px] bg-[#0D0D0F] dark:bg-[#F4F4F5] ltr:origin-left rtl:origin-right z-50 pointer-events-none transition-transform duration-75 ease-out"
       style={{ transform: `scaleX(${progress})` }}
     />
   );

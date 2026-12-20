@@ -17,6 +17,7 @@ import {
 import { ProjectCoverMedia } from './ProjectCoverMedia';
 import { ProjectCursorCard } from './ProjectCursorCard';
 import { usePrefersReducedMotion } from './MotionPrimitives';
+import { MoreWorkConnector } from './MoreWorkConnector';
 
 interface MoreWorkSectionProps {
   locale: Locale;
@@ -207,33 +208,33 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
     <section
       ref={sectionRef}
       id="more-work"
-      className="bg-white text-[#0D0D0F] pt-8 lg:pt-16 pb-14 lg:pb-24 border-b border-[#E4E4E7]"
+      className="bg-white dark:bg-[#0B0B0D] text-[#0D0D0F] dark:text-[#F4F4F5] pt-8 lg:pt-16 pb-14 lg:pb-24 border-b border-[#E4E4E7] dark:border-[#27272A] transition-colors duration-300"
     >
       {/* Sticky Section Header, Filter Bar & Hairline Section Scroll Progress Bar */}
       <div
         ref={stickyHeaderRef}
         data-testid="more-work-sticky-header"
-        className="sticky top-[64px] z-20 bg-white/[0.97] backdrop-blur-md pt-3.5 sm:pt-6"
+        className="sticky top-[64px] z-20 bg-white/[0.97] dark:bg-[#0B0B0D]/[0.95] backdrop-blur-md pt-3.5 sm:pt-6 transition-colors duration-300"
       >
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8 pb-3 sm:pb-4">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5 lg:gap-8">
             <div>
               <div className="flex items-center gap-2.5 mb-1.5 sm:mb-2.5">
-                <p className="font-mono-label text-xs tracking-tight text-[#52525B]">
+                <p className="font-mono-label text-xs tracking-tight text-[#52525B] dark:text-[#A1A1AA]">
                   {uiCopy.sections.moreWorkEyebrow[locale]}
                 </p>
-                <span aria-hidden="true" className="text-zinc-300 select-none">
+                <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-700 select-none">
                   ·
                 </span>
                 <span
                   dir="ltr"
                   data-testid="more-work-progress-counter"
-                  className="font-mono-label text-[11px] tabular-nums text-[#52525B]"
+                  className="font-mono-label text-[11px] tabular-nums text-[#52525B] dark:text-[#A1A1AA]"
                 >
                   {progressLabel}
                 </span>
               </div>
-              <h2 className="font-editorial type-h2 font-medium tracking-tight text-[#0D0D0F]">
+              <h2 className="font-editorial type-h2 font-medium tracking-tight text-[#0D0D0F] dark:text-[#F4F4F5]">
                 {uiCopy.sections.moreWorkTitle[locale]}
               </h2>
             </div>
@@ -255,14 +256,14 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                     onClick={() => handleFilterChange(filter.id)}
                     className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer min-h-[44px] ${
                       isActive
-                        ? 'bg-[#0D0D0F] text-white border-[#0D0D0F]'
-                        : 'bg-[#F7F7F7] text-[#52525B] border-[#E4E4E7] hover:border-[#0D0D0F] hover:text-[#0D0D0F]'
+                        ? 'bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border-[#0D0D0F] dark:border-[#F4F4F5]'
+                        : 'bg-[#F7F7F7] dark:bg-[#121215] text-[#52525B] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0D0D0F] dark:hover:border-[#F4F4F5] hover:text-[#0D0D0F] dark:hover:text-[#F4F4F5]'
                     }`}
                   >
                     <span>{filter[locale]}</span>
                     <span
                       className={`font-mono-label text-[11px] tabular-nums ${
-                        isActive ? 'text-zinc-300' : 'text-[#52525B]'
+                        isActive ? 'text-zinc-300 dark:text-zinc-600' : 'text-[#52525B] dark:text-[#71717A]'
                       }`}
                     >
                       {count}
@@ -278,12 +279,12 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
         <div
           aria-hidden="true"
           data-testid="more-work-progress-track"
-          className="h-[2px] w-full bg-zinc-200 overflow-hidden"
+          className="h-[2px] w-full bg-zinc-200 dark:bg-[#27272A] overflow-hidden"
         >
           <div
             data-testid="more-work-progress-fill"
             data-progress={progress.toFixed(3)}
-            className={`h-full w-full bg-[#0D0D0F] ltr:origin-left rtl:origin-right ${
+            className={`h-full w-full bg-[#0D0D0F] dark:bg-[#F4F4F5] ltr:origin-left rtl:origin-right ${
               prefersReduced ? '' : 'transition-transform duration-100 ease-out'
             }`}
             style={{ transform: `scaleX(${progress})` }}
@@ -293,23 +294,30 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
 
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8 pt-8 lg:pt-10">
         {filteredProjects.length === 0 ? (
-          <div className="border border-[#E4E4E7] bg-[#F7F7F7] p-12 text-center">
-            <p className="text-sm text-[#52525B] mb-4">{uiCopy.cards.noResults[locale]}</p>
+          <div className="border border-[#E4E4E7] dark:border-[#27272A] bg-[#F7F7F7] dark:bg-[#121215] p-12 text-center">
+            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mb-4">{uiCopy.cards.noResults[locale]}</p>
             <button
               type="button"
               onClick={() => handleFilterChange('all')}
-              className="px-4 py-2 text-xs font-medium bg-[#0D0D0F] text-white border border-[#0D0D0F] cursor-pointer min-h-[44px]"
+              className="px-4 py-2 text-xs font-medium bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border border-[#0D0D0F] dark:border-[#F4F4F5] cursor-pointer min-h-[44px]"
             >
               {uiCopy.cards.resetFilter[locale]}
             </button>
           </div>
         ) : (
-          <div
-            ref={gridRef}
-            data-testid="projects-grid"
-            data-filter={activeFilter}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
+          <div className="relative">
+            <MoreWorkConnector
+              gridRef={gridRef}
+              itemCount={filteredProjects.length}
+              filterKey={activeFilter}
+              locale={locale}
+            />
+            <div
+              ref={gridRef}
+              data-testid="projects-grid"
+              data-filter={activeFilter}
+              className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
             {filteredProjects.map((project, index) => {
               const industryLabel = localizeField(project.industry, projectIndustryAr, locale);
               return (
@@ -321,7 +329,7 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                   <ProjectCursorCard
                     locale={locale}
                     surface="light"
-                    className="group h-full border border-[#E4E4E7] hover:border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F] bg-white flex flex-col justify-between transition-all duration-200 hover:-translate-y-1"
+                    className="group h-full border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0D0D0F] dark:hover:border-[#F4F4F5] hover:ring-1 hover:ring-[#0D0D0F] dark:hover:ring-[#F4F4F5] bg-white dark:bg-[#121215] flex flex-col justify-between transition-all duration-200 hover:-translate-y-1"
                   >
                     <div className="p-6 flex-1 flex flex-col">
                       {/* 1. Image area first (scales 1.03 on card hover) */}
@@ -345,8 +353,8 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                         />
                       </a>
 
-                      {/* 2. Editorial serif title */}
-                      <h3 className="font-card-editorial font-normal text-[26px] sm:text-[28px] leading-[1.12] tracking-[-0.015em] text-[#0D0D0F] mb-1.5">
+                      {/* 2. Newsreader editorial serif title */}
+                      <h3 className="font-newsreader font-medium tracking-[-0.015em] text-[#0D0D0F] dark:text-[#F4F4F5] text-[24px] md:text-[26px] leading-[1.15] mb-1.5">
                         <a
                           href={locale === 'ar' ? `/ar/work/${project.slug}` : `/work/${project.slug}`}
                           onClick={(e) => {
@@ -360,26 +368,26 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                       </h3>
 
                       {/* 3. Category & year eyebrow directly beneath serif title */}
-                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-zinc-400 font-mono mb-3">
+                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-zinc-400 dark:text-[#71717A] font-mono mb-3">
                         <span>{project.business}</span>
                         <span className="tabular-nums">{project.year}</span>
                       </div>
 
                       {/* 4. One-liner description */}
-                      <p className="font-sans text-[14px] text-zinc-600 leading-relaxed max-w-[70ch] flex-1">
+                      <p className="font-sans text-[14px] text-zinc-600 dark:text-[#A1A1AA] leading-relaxed max-w-[70ch] flex-1">
                         {bstring(project.oneLiner, locale)}
                       </p>
                     </div>
 
                     {/* Card Footer CTA */}
-                    <div className="px-6 py-3 border-t border-[#E4E4E7] bg-[#F7F7F7]/60 flex items-center justify-between gap-4">
+                    <div className="px-6 py-3 border-t border-[#E4E4E7] dark:border-[#27272A] bg-[#F7F7F7]/60 dark:bg-[#18181B]/60 flex items-center justify-between gap-4">
                       <a
                         href={locale === 'ar' ? `/ar/work/${project.slug}` : `/work/${project.slug}`}
                         onClick={(e) => {
                           e.preventDefault();
                           onOpenCaseStudy(project.slug);
                         }}
-                        className="inline-flex items-center gap-2 text-xs font-medium text-[#0D0D0F] min-h-[44px]"
+                        className="inline-flex items-center gap-2 text-xs font-medium text-[#0D0D0F] dark:text-[#F4F4F5] min-h-[44px]"
                       >
                         <span>{uiCopy.cards.readCaseStudy[locale]}</span>
                         <ArrowIcon
@@ -388,7 +396,7 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                         />
                       </a>
                       {project.liveUrl && (
-                        <span className="text-[11px] font-mono-label text-[#0D0D0F]">
+                        <span className="text-[11px] font-mono-label text-[#0D0D0F] dark:text-[#F4F4F5]">
                           {uiCopy.cards.liveBadge[locale]}
                         </span>
                       )}
@@ -397,6 +405,7 @@ export function MoreWorkSection({ locale, onOpenCaseStudy }: MoreWorkSectionProp
                 </ProgressiveCard>
               );
             })}
+            </div>
           </div>
         )}
       </div>

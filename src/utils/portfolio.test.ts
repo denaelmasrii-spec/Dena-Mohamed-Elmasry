@@ -345,8 +345,8 @@ test('hero copy matches updated eyebrow, headline, full-name description, and av
   assert.equal(hero.openToWork.en, 'Open to full-time opportunities · Remote first');
 });
 
-test('person.cv and hero.buttons.secondary.target point to configured external CV link', () => {
-  const cvUrl = 'https://drive.google.com/file/d/1qk5nKmjCWOCHn84xSRiZ29JJmS817OJ2/view?usp=sharing';
+test('person.cv and hero.buttons.secondary.target point to local downloadable CV PDF', () => {
+  const cvUrl = '/Dena_Elmasry_CV.pdf';
   assert.equal(portfolioData.person.cv, cvUrl);
   assert.equal(portfolioData.hero.buttons.secondary.target, cvUrl);
 });

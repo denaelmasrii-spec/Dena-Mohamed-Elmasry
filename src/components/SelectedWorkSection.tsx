@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Locale, ProjectItem } from '../data/types';
 import { getFeaturedProjects } from '../utils/portfolio';
@@ -13,6 +13,7 @@ import {
 import { ProjectCoverMedia } from './ProjectCoverMedia';
 import { ProjectCursorCard } from './ProjectCursorCard';
 import { Reveal } from './MotionPrimitives';
+import { SelectedWorkConnector } from './SelectedWorkConnector';
 
 interface SelectedWorkSectionProps {
   locale: Locale;
@@ -31,11 +32,13 @@ export function SelectedWorkSection({
 }: SelectedWorkSectionProps) {
   const featured = getFeaturedProjects();
   const ArrowIcon = locale === 'ar' ? ArrowLeft : ArrowRight;
+  const stackRef = useRef<HTMLDivElement | null>(null);
+  const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   return (
     <section
       id="work"
-      className="dark-section bg-[#0D0D0F] text-white py-14 lg:py-24 border-b border-[#27272A]"
+      className="dark-section bg-[#0D0D0F] dark:bg-[#0B0B0D] text-white dark:text-[#F4F4F5] py-14 lg:py-24 border-b border-[#27272A] transition-colors duration-300"
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
         <Reveal className="mb-12 lg:mb-16 max-w-[70ch]">
@@ -50,17 +53,30 @@ export function SelectedWorkSection({
           </h2>
         </Reveal>
 
-        <div className="space-y-8 lg:space-y-12">
+        <div ref={stackRef} className="relative space-y-8 lg:space-y-12">
+          <SelectedWorkConnector
+            stackRef={stackRef}
+            slotRefs={slotRefs}
+            cardCount={featured.length}
+            locale={locale}
+          />
           {featured.map((project: ProjectItem, index: number) => {
             const industryLabel = localizeField(project.industry, projectIndustryAr, locale);
             const statusLabel = localizeField(project.status, projectStatusAr, locale);
 
             return (
-              <Reveal key={project.slug} delay={index * 0.08}>
+              <div
+                key={project.slug}
+                ref={(el) => {
+                  slotRefs.current[index] = el;
+                }}
+                className="relative z-10"
+              >
+              <Reveal delay={index * 0.08}>
                 <ProjectCursorCard
                   locale={locale}
                   surface="dark"
-                  className="group border border-[#27272A] bg-[#141417] hover:border-white hover:ring-1 hover:ring-white/60 transition-all duration-200 hover:-translate-y-1"
+                  className="group border border-[#27272A] bg-[#141417] dark:bg-[#121215] hover:border-white dark:hover:border-[#F4F4F5] hover:ring-1 hover:ring-white/60 transition-all duration-200 hover:-translate-y-1"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     {/* Media Slot */}
@@ -91,7 +107,7 @@ export function SelectedWorkSection({
                     {/* Content */}
                     <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
                       <div>
-                        <h3 className="font-card-editorial font-normal text-[34px] leading-[1.08] tracking-[-0.015em] text-white mb-2.5">
+                        <h3 className="font-newsreader font-medium tracking-[-0.015em] text-white text-[32px] md:text-[36px] leading-[1.1] mb-2.5">
                           <a
                             href={locale === 'ar' ? `/ar/work/${project.slug}` : `/work/${project.slug}`}
                             onClick={(e) => {
@@ -150,6 +166,7 @@ export function SelectedWorkSection({
                   </div>
                 </ProjectCursorCard>
               </Reveal>
+              </div>
             );
           })}
         </div>

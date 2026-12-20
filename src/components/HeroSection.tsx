@@ -6,20 +6,21 @@ import { clampPointerToBounds, normalizePointerOffset } from '../utils/heroMotio
 import { bstring } from '../data/translations';
 import { usePrefersReducedMotion } from './MotionPrimitives';
 import { HeroBackgroundField } from './HeroBackgroundField';
+import { HeroFigmaHeadline } from './HeroFigmaHeadline';
 import { HeroWireframeIllustration } from './HeroWireframeIllustration';
 
 interface HeroSectionProps {
   locale: Locale;
+  theme: 'light' | 'dark';
   onJumpToWork: () => void;
 }
 
-export function HeroSection({ locale, onJumpToWork }: HeroSectionProps) {
+export function HeroSection({ locale, theme, onJumpToWork }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReduced = usePrefersReducedMotion();
   const [isPointerActive, setIsPointerActive] = useState(false);
 
   const { hero } = portfolioData;
-  const headline = hero.headlineOptions[hero.headlineDefault];
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -148,48 +149,48 @@ export function HeroSection({ locale, onJumpToWork }: HeroSectionProps) {
       ref={sectionRef}
       data-testid="hero-section"
       data-spotlight-active={prefersReduced ? 'reduced' : isPointerActive ? 'true' : 'false'}
-      className="relative overflow-hidden hero-figma-grid border-b border-[#E4E4E7] touch-pan-y"
+      className="relative overflow-hidden hero-figma-grid border-b border-[#E4E4E7] dark:border-[#27272A] touch-pan-y transition-colors duration-300"
     >
       <HeroBackgroundField
+        sectionRef={sectionRef}
         prefersReduced={prefersReduced}
         isPointerActive={isPointerActive}
+        theme={theme}
       />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-8 py-14 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Editorial Hierarchy */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div className="py-2">
-              <p className="font-mono-label text-xs sm:text-[13px] tracking-tight text-[#52525B] mb-6">
-                {bstring(hero.eyebrow, locale)}
-              </p>
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-8 py-14 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Monochrome Figma Multi-Cursor Typography */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <p
+              data-testid="hero-eyebrow"
+              className="text-[12px] font-mono text-zinc-400 dark:text-[#71717A] tracking-normal mb-5 transition-colors duration-300"
+            >
+              {bstring(hero.eyebrow, locale)}
+            </p>
 
-              <h1
-                className="font-editorial text-[#0D0D0F] type-display tracking-[-0.025em] font-medium mb-6"
-                style={{ textWrap: 'balance' }}
-              >
-                {bstring(headline, locale)}
-              </h1>
+            <HeroFigmaHeadline locale={locale} />
 
-              <p className="text-base sm:text-lg text-[#52525B] leading-[1.65] max-w-[56ch] mb-8">
-                {bstring(hero.sub, locale)}
-              </p>
+            <p className="font-sans text-[15px] sm:text-base text-zinc-600 dark:text-[#A1A1AA] leading-[1.65] max-w-[54ch] mb-4 transition-colors duration-300">
+              {bstring(hero.sub, locale)}
+            </p>
 
-              {/* Monochrome availability line */}
-              <div className="flex items-center gap-3 text-sm text-[#0D0D0F] font-medium mb-8">
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-2 h-2 bg-[#0D0D0F] shrink-0"
-                />
-                <span>{bstring(hero.openToWork, locale)}</span>
-              </div>
-            </div>
+            <p
+              data-testid="hero-open-to-work"
+              className="text-[13px] text-zinc-700 dark:text-[#D4D4D8] font-medium flex items-center gap-2 mb-7 transition-colors duration-300"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block w-1.5 h-1.5 bg-[#0D0D0F] dark:bg-[#F4F4F5] shrink-0 transition-colors duration-300"
+              />
+              <span>{bstring(hero.openToWork, locale)}</span>
+            </p>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-1">
               <button
                 type="button"
                 onClick={onJumpToWork}
-                className="inline-flex items-center justify-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap cursor-pointer min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border-[1.5px] border-[#0D0D0F] dark:border-[#F4F4F5] hover:bg-white hover:text-[#0D0D0F] dark:hover:bg-transparent dark:hover:text-[#F4F4F5] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap cursor-pointer min-h-[44px]"
               >
                 <span>{bstring(hero.buttons.primary, locale)}</span>
                 <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -197,9 +198,8 @@ export function HeroSection({ locale, onJumpToWork }: HeroSectionProps) {
 
               <a
                 href={hero.buttons.secondary.target}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-white text-[#0D0D0F] border-[1.5px] border-[#0D0D0F] hover:bg-[#0D0D0F] hover:text-white px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+                download="Dena_Elmasry_CV.pdf"
+                className="inline-flex items-center justify-center gap-2 bg-white dark:bg-transparent text-[#0D0D0F] dark:text-[#F4F4F5] border-[1.5px] border-[#0D0D0F] dark:border-[#F4F4F5] hover:bg-[#0D0D0F] hover:text-white dark:hover:bg-[#F4F4F5] dark:hover:text-[#0B0B0D] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap min-h-[44px]"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{bstring(hero.buttons.secondary, locale)}</span>
@@ -207,9 +207,9 @@ export function HeroSection({ locale, onJumpToWork }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Figma Pen-Tool & Responsive Wireframe Architectural Illustration */}
-          <div className="lg:col-span-5 flex flex-col">
-            <HeroWireframeIllustration locale={locale} />
+          {/* Right Column: Original Interactive Figma Multi-Frame Wireframe Illustration */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center">
+            <HeroWireframeIllustration locale={locale} theme={theme} />
           </div>
         </div>
       </div>

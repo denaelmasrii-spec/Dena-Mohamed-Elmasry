@@ -256,10 +256,10 @@ const INTENDED_BENEFITS: BilingualString[] = [
 export function BuyzoContextExtras({ locale }: { locale: Locale }) {
   return (
     <div className="space-y-3 pt-2 max-w-[70ch]">
-      <h3 className="font-mono-label text-xs text-[#52525B]">
+      <h3 className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA]">
         {locale === 'ar' ? 'التجارب الأساسية السبع' : '7 core product experiences'}
       </h3>
-      <ul className="space-y-2 text-sm sm:text-base text-[#0D0D0F]/90 leading-relaxed list-disc ps-5 marker:text-[#0D0D0F]">
+      <ul className="space-y-2 text-sm sm:text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed list-disc ps-5 marker:text-[#0D0D0F] dark:marker:text-[#F4F4F5]">
         {CORE_EXPERIENCES.map((item, idx) => (
           <li key={idx}>{bstring(item, locale)}</li>
         ))}
@@ -273,22 +273,22 @@ export function BuyzoResearchExtras({ locale }: { locale: Locale }) {
     <div className="space-y-10 pt-2">
       {/* Subheading + 4 user group cards */}
       <div className="space-y-4">
-        <h3 className="font-editorial type-h3 text-[#0D0D0F]">
+        <h3 className="font-editorial type-h3 text-[#0D0D0F] dark:text-[#F4F4F5]">
           {locale === 'ar' ? 'فهم العمل التجاري ومستخدميه' : 'Understanding the business and its users'}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {USER_GROUPS.map((group, idx) => (
             <div
               key={idx}
-              className="border border-[#E4E4E7] bg-[#F7F7F7]/60 p-5 space-y-2"
+              className="border border-[#E4E4E7] dark:border-[#27272A] bg-[#F7F7F7]/60 dark:bg-[#121215] p-5 space-y-2 transition-colors duration-300"
             >
-              <p className="font-mono-label text-[11px] text-[#52525B] tabular-nums">
+              <p className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] tabular-nums">
                 0{idx + 1}
               </p>
-              <h4 className="font-medium text-sm sm:text-base text-[#0D0D0F]">
+              <h4 className="font-medium text-sm sm:text-base text-[#0D0D0F] dark:text-[#F4F4F5]">
                 {bstring(group.title, locale)}
               </h4>
-              <p className="text-sm text-[#52525B] leading-relaxed">
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
                 {bstring(group.body, locale)}
               </p>
             </div>
@@ -297,15 +297,15 @@ export function BuyzoResearchExtras({ locale }: { locale: Locale }) {
       </div>
 
       {/* Mapping the tender lifecycle + Key UX considerations */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2 border-t border-[#E4E4E7]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
         <div className="space-y-4 pt-6 md:pt-4">
-          <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F]">
+          <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
             {locale === 'ar' ? 'رسم دورة حياة المناقصة' : 'Mapping the tender lifecycle'}
           </h3>
-          <ol className="space-y-2.5 text-sm text-[#0D0D0F]/90 leading-relaxed">
+          <ol className="space-y-2.5 text-sm text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed">
             {TENDER_LIFECYCLE.map((stage, idx) => (
               <li key={idx} className="flex items-start gap-3">
-                <span className="font-mono-label text-[11px] text-[#52525B] tabular-nums mt-0.5 shrink-0">
+                <span className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] tabular-nums mt-0.5 shrink-0">
                   0{idx + 1}
                 </span>
                 <span>{bstring(stage, locale)}</span>
@@ -315,10 +315,10 @@ export function BuyzoResearchExtras({ locale }: { locale: Locale }) {
         </div>
 
         <div className="space-y-4 pt-2 md:pt-4">
-          <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F]">
+          <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
             {locale === 'ar' ? 'اعتبارات تجربة المستخدم الرئيسية' : 'Key UX considerations'}
           </h3>
-          <ul className="space-y-2.5 text-sm text-[#0D0D0F]/90 leading-relaxed list-disc ps-5 marker:text-[#0D0D0F]">
+          <ul className="space-y-2.5 text-sm text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed list-disc ps-5 marker:text-[#0D0D0F] dark:marker:text-[#F4F4F5]">
             {UX_CONSIDERATIONS.map((point, idx) => (
               <li key={idx}>{bstring(point, locale)}</li>
             ))}
@@ -335,21 +335,21 @@ export function BuyzoApproachExtras({ locale }: { locale: Locale }) {
       {DESIGN_DECISIONS.map((decision) => (
         <div
           key={decision.number}
-          className="border border-[#E4E4E7] bg-white p-5 sm:p-6 space-y-3"
+          className="border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#121215] p-5 sm:p-6 space-y-3 transition-colors duration-300"
         >
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-mono-label text-xs text-[#52525B] tabular-nums">
+            <span className="font-mono-label text-xs text-[#52525B] dark:text-[#71717A] tabular-nums">
               {locale === 'ar' ? `القرار ${decision.number}` : `Decision ${decision.number}`}
             </span>
-            <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F]">
+            <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
               {bstring(decision.title, locale)}
             </h3>
           </div>
-          <p className="text-sm sm:text-base text-[#0D0D0F]/90 leading-relaxed max-w-[70ch]">
+          <p className="text-sm sm:text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed max-w-[70ch]">
             {bstring(decision.description, locale)}
           </p>
-          <div className="border-s-2 border-[#0D0D0F] bg-[#F7F7F7] px-4 py-3 text-sm text-[#52525B] leading-relaxed">
-            <span className="font-mono-label text-[11px] text-[#0D0D0F] font-medium me-2">
+          <div className="border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#18181B] px-4 py-3 text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+            <span className="font-mono-label text-[11px] text-[#0D0D0F] dark:text-[#F4F4F5] font-medium me-2">
               {locale === 'ar' ? 'المبرّر التصميمي:' : 'Design rationale:'}
             </span>
             {bstring(decision.rationale, locale)}
@@ -364,25 +364,25 @@ export function BuyzoSolutionExtras({ locale }: { locale: Locale }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
       {/* Web Platform */}
-      <div className="border border-[#E4E4E7] bg-white p-6 space-y-5">
-        <div className="pb-3 border-b border-[#E4E4E7]">
-          <p className="font-mono-label text-[11px] text-[#52525B] mb-1">
+      <div className="border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#121215] p-6 space-y-5 transition-colors duration-300">
+        <div className="pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+          <p className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-1">
             {locale === 'ar' ? 'المنصة الرئيسية' : 'Desktop Workspace'}
           </p>
-          <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F]">
+          <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
             {locale === 'ar' ? 'منصة الويب' : 'Web Platform'}
           </h3>
         </div>
         <div className="space-y-4">
           {WEB_MODULES.map((mod, idx) => (
             <div key={idx} className="space-y-1">
-              <h4 className="text-sm font-medium text-[#0D0D0F] flex items-baseline gap-2">
-                <span className="font-mono-label text-[11px] text-[#52525B] tabular-nums">
+              <h4 className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5] flex items-baseline gap-2">
+                <span className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] tabular-nums">
                   0{idx + 1}
                 </span>
                 <span>{bstring(mod.title, locale)}</span>
               </h4>
-              <p className="text-sm text-[#52525B] leading-relaxed ps-6">
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed ps-6">
                 {bstring(mod.body, locale)}
               </p>
             </div>
@@ -391,24 +391,24 @@ export function BuyzoSolutionExtras({ locale }: { locale: Locale }) {
       </div>
 
       {/* Mobile Application */}
-      <div className="border border-[#E4E4E7] bg-[#F7F7F7]/60 p-6 flex flex-col justify-between gap-6">
+      <div className="border border-[#E4E4E7] dark:border-[#27272A] bg-[#F7F7F7]/60 dark:bg-[#121215] p-6 flex flex-col justify-between gap-6 transition-colors duration-300">
         <div className="space-y-5">
-          <div className="pb-3 border-b border-[#E4E4E7]">
-            <p className="font-mono-label text-[11px] text-[#52525B] mb-1">
+          <div className="pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+            <p className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-1">
               {locale === 'ar' ? 'رفيق الموردين أثناء التنقل' : 'Supplier Companion App'}
             </p>
-            <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F]">
+            <h3 className="font-editorial type-h4 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
               {locale === 'ar' ? 'تطبيق الجوال' : 'Mobile Application'}
             </h3>
           </div>
-          <ul className="space-y-3 text-sm text-[#0D0D0F]/90 leading-relaxed list-disc ps-5 marker:text-[#0D0D0F]">
+          <ul className="space-y-3 text-sm text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed list-disc ps-5 marker:text-[#0D0D0F] dark:marker:text-[#F4F4F5]">
             {MOBILE_BULLETS.map((item, idx) => (
               <li key={idx}>{bstring(item, locale)}</li>
             ))}
           </ul>
         </div>
 
-        <p className="text-xs text-[#52525B] leading-relaxed border-t border-[#E4E4E7] pt-4">
+        <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed border-t border-[#E4E4E7] dark:border-[#27272A] pt-4">
           {locale === 'ar'
             ? 'يركّز تطبيق الجوال على الاستكشاف والتنبيهات والمتابعة اليومية، بينما تبقى عمليات إنشاء المناقصات وتقديم الملفات الكاملة وتقييم العروض على منصة الويب لوضوح البيانات الكثيفة.'
             : 'Clarification note: Heavy authoring, full multi-document proposal uploads, and side-by-side proposal evaluation remain anchored on the web platform where wide screens best support dense procurement data.'}
@@ -421,12 +421,12 @@ export function BuyzoSolutionExtras({ locale }: { locale: Locale }) {
 export function BuyzoOutcomeExtras({ locale }: { locale: Locale }) {
   return (
     <div className="space-y-4">
-      <h3 className="font-editorial type-h3 text-[#0D0D0F]">
+      <h3 className="font-editorial type-h3 text-[#0D0D0F] dark:text-[#F4F4F5]">
         {locale === 'ar'
           ? 'طريقة أكثر تنظيماً لإدارة دورة حياة المناقصة'
           : 'A more structured way to manage the tender lifecycle'}
       </h3>
-      <ul className="space-y-2.5 text-sm sm:text-base text-[#0D0D0F]/90 leading-relaxed list-disc ps-5 marker:text-[#0D0D0F] max-w-[70ch]">
+      <ul className="space-y-2.5 text-sm sm:text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed list-disc ps-5 marker:text-[#0D0D0F] dark:marker:text-[#F4F4F5] max-w-[70ch]">
         {INTENDED_BENEFITS.map((item, idx) => (
           <li key={idx}>{bstring(item, locale)}</li>
         ))}

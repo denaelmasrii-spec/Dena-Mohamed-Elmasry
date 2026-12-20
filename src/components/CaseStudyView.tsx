@@ -125,21 +125,21 @@ export function CaseStudyView({
   );
 
   return (
-    <article className="bg-white text-[#0D0D0F]">
+    <article className="bg-white dark:bg-[#0B0B0D] text-[#0D0D0F] dark:text-[#F4F4F5] transition-colors duration-300">
       {/* Header + Hero Image (eager load) */}
-      <header className="border-b border-[#E4E4E7] pt-10 lg:pt-14 pb-14 lg:pb-24">
+      <header className="border-b border-[#E4E4E7] dark:border-[#27272A] pt-10 lg:pt-14 pb-14 lg:pb-24">
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 text-xs font-mono-label text-[#52525B] hover:text-[#0D0D0F] transition-colors mb-8 cursor-pointer min-h-[44px] py-2"
+            className="inline-flex items-center gap-2 text-xs font-mono-label text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0D0D0F] dark:hover:text-[#F4F4F5] transition-colors mb-8 cursor-pointer min-h-[44px] py-2"
           >
             <BackArrow className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{uiCopy.caseStudy.backToWork[locale]}</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-label text-[#52525B] mb-4">
-            <span className="text-[#0D0D0F] font-medium">{project.business}</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-label text-[#52525B] dark:text-[#A1A1AA] mb-4">
+            <span className="text-[#0D0D0F] dark:text-[#F4F4F5] font-medium">{project.business}</span>
             <span aria-hidden="true">·</span>
             <span>{industryLabel}</span>
             <span aria-hidden="true">·</span>
@@ -150,15 +150,15 @@ export function CaseStudyView({
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-[70ch]">
-              <h1 className="font-editorial type-h1 tracking-tight font-medium text-[#0D0D0F] mb-4">
+              <h1 className="font-editorial type-h1 tracking-tight font-medium text-[#0D0D0F] dark:text-[#F4F4F5] mb-4">
                 {project.title}
               </h1>
               {content.subtitle && (
-                <p className="font-editorial type-h3 text-[#0D0D0F]/85 mb-4 max-w-[60ch]">
+                <p className="font-editorial type-h3 text-[#0D0D0F]/85 dark:text-[#D4D4D8] mb-4 max-w-[60ch]">
                   {bstring(content.subtitle, locale)}
                 </p>
               )}
-              <p className="text-lg sm:text-xl text-[#52525B] leading-relaxed max-w-[70ch]">
+              <p className="text-lg sm:text-xl text-[#52525B] dark:text-[#A1A1AA] leading-relaxed max-w-[70ch]">
                 {bstring(project.oneLiner, locale)}
               </p>
             </div>
@@ -169,7 +169,7 @@ export function CaseStudyView({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="view-live-btn"
-                className="inline-flex items-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start lg:self-end min-h-[44px]"
+                className="inline-flex items-center gap-2 bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border-[1.5px] border-[#0D0D0F] dark:border-[#F4F4F5] hover:bg-white hover:text-[#0D0D0F] dark:hover:bg-transparent dark:hover:text-[#F4F4F5] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start lg:self-end min-h-[44px]"
               >
                 <span>{uiCopy.caseStudy.viewLive[locale]}</span>
                 <ArrowUpRight className="w-4 h-4 rtl:rotate-270" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function CaseStudyView({
       </header>
 
       {/* 4-Column Metadata Strip (collapses to 2 columns on mobile) */}
-      <section className="bg-[#F7F7F7] border-b border-[#E4E4E7]">
+      <section className="bg-[#F7F7F7] dark:bg-[#121215] border-b border-[#E4E4E7] dark:border-[#27272A] transition-colors duration-300">
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
           <dl
             data-testid="case-study-metadata"
@@ -197,41 +197,41 @@ export function CaseStudyView({
           >
             {content.metaOverrides ? (
               <>
-                <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7]">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7] dark:border-[#27272A]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaBusiness[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                     {content.metaOverrides.business
                       ? bstring(content.metaOverrides.business, locale)
                       : project.business}
                   </dd>
                 </div>
-                <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7]">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7] dark:border-[#27272A]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaRole[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                     {content.metaOverrides.role
                       ? bstring(content.metaOverrides.role, locale)
                       : roleLabel}
                   </dd>
                 </div>
-                <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7]">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7] dark:border-[#27272A]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaPlatforms[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                     {content.metaOverrides.platforms
                       ? bstring(content.metaOverrides.platforms, locale)
                       : industryLabel}
                   </dd>
                 </div>
                 <div className="py-6 ps-4 lg:ps-6">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaScope[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F]">
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                     {content.metaOverrides.scope
                       ? bstring(content.metaOverrides.scope, locale)
                       : timelineLabel}
@@ -240,29 +240,29 @@ export function CaseStudyView({
               </>
             ) : (
               <>
-                <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7]">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                <div className="py-6 pe-4 lg:pe-6 border-b border-e lg:border-b-0 border-[#E4E4E7] dark:border-[#27272A]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaClient[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F]">{clientLabel}</dd>
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">{clientLabel}</dd>
                 </div>
-                <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7]">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                <div className="py-6 ps-4 lg:px-6 border-b lg:border-b-0 lg:border-e border-[#E4E4E7] dark:border-[#27272A]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaRole[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F]">{roleLabel}</dd>
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">{roleLabel}</dd>
                 </div>
-                <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7]">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                <div className="py-6 pe-4 lg:px-6 border-e border-[#E4E4E7] dark:border-[#27272A]">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaTimeline[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F] tabular-nums">{timelineLabel}</dd>
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5] tabular-nums">{timelineLabel}</dd>
                 </div>
                 <div className="py-6 ps-4 lg:ps-6">
-                  <dt className="font-mono-label text-[11px] text-[#52525B] mb-2">
+                  <dt className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] mb-2">
                     {uiCopy.caseStudy.metaIndustry[locale]}
                   </dt>
-                  <dd className="text-sm font-medium text-[#0D0D0F]">{industryLabel}</dd>
+                  <dd className="text-sm font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">{industryLabel}</dd>
                 </div>
               </>
             )}
@@ -271,30 +271,30 @@ export function CaseStudyView({
       </section>
 
       {/* 3 Callout Pillars + "The idea" Block */}
-      <section className="border-b border-[#E4E4E7] py-14 lg:py-24">
+      <section className="border-b border-[#E4E4E7] dark:border-[#27272A] py-14 lg:py-24">
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8 space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#E4E4E7] divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-[#E4E4E7]">
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#E4E4E7] dark:border-[#27272A] divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-[#E4E4E7] dark:divide-[#27272A]">
             {[
               { label: uiCopy.caseStudy.calloutPattern[locale], value: content.callouts.pattern },
               { label: uiCopy.caseStudy.calloutStructure[locale], value: content.callouts.structure },
               { label: uiCopy.caseStudy.calloutSystem[locale], value: content.callouts.system },
             ].map((callout, idx) => (
               <div key={idx} className="py-6 md:px-6 first:ps-0 last:pe-0">
-                <h2 className="font-mono-label text-xs text-[#52525B] mb-3">
+                <h2 className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA] mb-3">
                   {callout.label}
                 </h2>
-                <p className="text-sm text-[#0D0D0F] leading-relaxed max-w-[70ch]">
+                <p className="text-sm text-[#0D0D0F] dark:text-[#D4D4D8] leading-relaxed max-w-[70ch]">
                   {bstring(callout.value, locale)}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="border-s-2 border-[#0D0D0F] bg-[#F7F7F7] p-6 sm:p-8">
-            <h2 className="font-mono-label text-xs text-[#52525B] mb-3">
+          <div className="border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215] p-6 sm:p-8 transition-colors duration-300">
+            <h2 className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA] mb-3">
               {uiCopy.caseStudy.theIdeaTitle[locale]}
             </h2>
-            <p className="font-editorial type-h3 text-[#0D0D0F] max-w-[70ch]">
+            <p className="font-editorial type-h3 text-[#0D0D0F] dark:text-[#F4F4F5] max-w-[70ch]">
               {bstring(content.theIdea, locale)}
             </p>
           </div>
@@ -306,14 +306,14 @@ export function CaseStudyView({
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Sticky Sidebar TOC */}
-            <aside className="lg:col-span-3 lg:sticky lg:top-24 border-b lg:border-b-0 pb-6 lg:pb-0 border-[#E4E4E7]">
-              <h2 className="font-mono-label text-xs text-[#52525B] mb-4">
+            <aside className="lg:col-span-3 lg:sticky lg:top-24 border-b lg:border-b-0 pb-6 lg:pb-0 border-[#E4E4E7] dark:border-[#27272A]">
+              <h2 className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA] mb-4">
                 {uiCopy.caseStudy.onThisPage[locale]}
               </h2>
               <nav
                 aria-label={uiCopy.caseStudy.onThisPage[locale]}
                 data-testid="case-study-toc"
-                className="flex flex-row lg:flex-col flex-wrap gap-2 lg:gap-0 lg:border-s lg:border-[#E4E4E7]"
+                className="flex flex-row lg:flex-col flex-wrap gap-2 lg:gap-0 lg:border-s lg:border-[#E4E4E7] dark:lg:border-[#27272A]"
               >
                 {SECTION_KEYS.map((key, idx) => {
                   const isActive = activeToc === key;
@@ -324,11 +324,11 @@ export function CaseStudyView({
                       aria-current={isActive ? 'location' : undefined}
                       className={`inline-flex items-center text-xs sm:text-sm min-h-[44px] py-2 px-3 lg:ps-4 lg:pe-2 border lg:border-0 lg:-ms-[1px] lg:border-s-2 transition-colors ${
                         isActive
-                          ? 'text-[#0D0D0F] font-semibold border-[#0D0D0F] lg:border-[#0D0D0F] bg-[#F7F7F7] lg:bg-transparent'
-                          : 'text-[#52525B] border-[#E4E4E7] lg:border-transparent hover:text-[#0D0D0F]'
+                          ? 'text-[#0D0D0F] dark:text-[#F4F4F5] font-semibold border-[#0D0D0F] dark:border-[#F4F4F5] lg:border-[#0D0D0F] dark:lg:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215] lg:bg-transparent dark:lg:bg-transparent'
+                          : 'text-[#52525B] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#27272A] lg:border-transparent dark:lg:border-transparent hover:text-[#0D0D0F] dark:hover:text-[#F4F4F5]'
                       }`}
                     >
-                      <span className="font-mono-label text-[11px] text-[#52525B] me-2 tabular-nums">
+                      <span className="font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A] me-2 tabular-nums">
                         0{idx + 1}
                       </span>
                       <span>{uiCopy.caseStudy.toc[key][locale]}</span>
@@ -342,10 +342,10 @@ export function CaseStudyView({
             <div className="lg:col-span-9 space-y-16">
               {/* 01 Context */}
               <section id="context" className="scroll-mt-24 space-y-6">
-                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.context[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
                   {content.sections.context.map((p, i) => (
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
@@ -362,11 +362,11 @@ export function CaseStudyView({
               </section>
 
               {/* 02 Research and discovery */}
-              <section id="research" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
-                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+              <section id="research" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] dark:border-[#27272A] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.research[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
                   {content.sections.research.map((p, i) => (
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
@@ -383,11 +383,11 @@ export function CaseStudyView({
               </section>
 
               {/* 03 Approach */}
-              <section id="approach" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
-                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+              <section id="approach" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] dark:border-[#27272A] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.approach[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
                   {content.sections.approach.map((p, i) => (
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
@@ -426,11 +426,11 @@ export function CaseStudyView({
               </section>
 
               {/* 04 Solution */}
-              <section id="solution" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
-                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+              <section id="solution" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] dark:border-[#27272A] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.solution[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
                   {content.sections.solution.map((p, i) => (
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
@@ -465,11 +465,11 @@ export function CaseStudyView({
               </section>
 
               {/* 05 Outcome */}
-              <section id="outcome" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
-                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+              <section id="outcome" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] dark:border-[#27272A] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.outcome[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
                   {content.sections.outcome.map((p, i) => (
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
@@ -480,26 +480,26 @@ export function CaseStudyView({
                 {/* Honest outcome notice (zero invented metrics) */}
                 <div
                   data-testid="outcome-honesty-notice"
-                  className="border-s-2 border-[#0D0D0F] bg-[#F7F7F7] p-6"
+                  className="border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215] p-6 transition-colors duration-300"
                 >
-                  <p className="font-mono-label text-xs text-[#0D0D0F] font-medium mb-2">
+                  <p className="font-mono-label text-xs text-[#0D0D0F] dark:text-[#F4F4F5] font-medium mb-2">
                     {uiCopy.caseStudy.noMetricsBadge[locale]}
                   </p>
-                  <p className="text-sm text-[#52525B] leading-relaxed max-w-[70ch]">
+                  <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed max-w-[70ch]">
                     {bstring(content.outcomeNotice, locale)}
                   </p>
-                  <p className="text-xs font-mono-label text-[#52525B] mt-3">
+                  <p className="text-xs font-mono-label text-[#52525B] dark:text-[#71717A] mt-3">
                     {uiCopy.caseStudy.metaStatus[locale]}: {statusLabel}
                   </p>
                 </div>
               </section>
 
               {/* 06 Reflection */}
-              <section id="reflection" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] pt-12">
-                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+              <section id="reflection" className="scroll-mt-24 space-y-6 border-t border-[#E4E4E7] dark:border-[#27272A] pt-12">
+                <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.reflection[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 leading-[1.7] max-w-[70ch]">
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
                   {content.sections.reflection.map((p, i) => (
                     <p key={i}>{bstring(p, locale)}</p>
                   ))}
@@ -511,17 +511,17 @@ export function CaseStudyView({
       </section>
 
       {/* Previous / Next Project Footer Strip */}
-      <section className="border-t border-[#E4E4E7] bg-[#F7F7F7] py-14 lg:py-24">
+      <section className="border-t border-[#E4E4E7] dark:border-[#27272A] bg-[#F7F7F7] dark:bg-[#121215] py-14 lg:py-24 transition-colors duration-300">
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <p className="font-mono-label text-xs text-[#52525B] mb-2">
+              <p className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA] mb-2">
                 {uiCopy.caseStudy.nextProject[locale]}
               </p>
-              <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F]">
+              <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                 {nextProject.title}
               </h2>
-              <p className="text-sm text-[#52525B] mt-2 max-w-[70ch]">
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-2 max-w-[70ch]">
                 {bstring(nextProject.oneLiner, locale)}
               </p>
             </div>
@@ -533,7 +533,7 @@ export function CaseStudyView({
                 onOpenProject(nextProject.slug);
               }}
               data-testid="next-project-link"
-              className="group inline-flex items-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start sm:self-center min-h-[44px]"
+              className="group inline-flex items-center gap-2 bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border-[1.5px] border-[#0D0D0F] dark:border-[#F4F4F5] hover:bg-white hover:text-[#0D0D0F] dark:hover:bg-transparent dark:hover:text-[#F4F4F5] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start sm:self-center min-h-[44px]"
             >
               <span>{uiCopy.cards.readCaseStudy[locale]}</span>
               <ForwardArrow
@@ -543,7 +543,7 @@ export function CaseStudyView({
             </a>
           </div>
 
-          <div className="pt-6 border-t border-[#E4E4E7] flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-6 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-wrap items-center justify-between gap-4">
             <a
               href={locale === 'ar' ? `/ar/work/${prevProject.slug}` : `/work/${prevProject.slug}`}
               onClick={(e) => {
@@ -551,7 +551,7 @@ export function CaseStudyView({
                 onOpenProject(prevProject.slug);
               }}
               data-testid="prev-project-link"
-              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono-label text-[#52525B] hover:text-[#0D0D0F] transition-colors min-h-[44px]"
+              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono-label text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0D0D0F] dark:hover:text-[#F4F4F5] transition-colors min-h-[44px]"
             >
               <BackArrow
                 className="w-3.5 h-3.5 transition-transform duration-150 group-hover:-translate-x-1 rtl:group-hover:translate-x-1"

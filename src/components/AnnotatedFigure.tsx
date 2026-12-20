@@ -53,9 +53,9 @@ export function AnnotatedFigure({
       {decisionText && (
         <div
           data-testid={`decision-annotation-${item.slot}`}
-          className="flex items-center gap-2.5 border border-b-0 border-[#0D0D0F] bg-[#0D0D0F] text-white px-4 py-2.5 text-xs sm:text-sm font-medium"
+          className="flex items-center gap-2.5 border border-b-0 border-[#0D0D0F] dark:border-[#27272A] bg-[#0D0D0F] dark:bg-[#121215] text-white dark:text-[#F4F4F5] px-4 py-2.5 text-xs sm:text-sm font-medium"
         >
-          <ArrowIcon className="w-3.5 h-3.5 shrink-0 text-white" aria-hidden="true" />
+          <ArrowIcon className="w-3.5 h-3.5 shrink-0 text-white dark:text-[#F4F4F5]" aria-hidden="true" />
           <span>{decisionText}</span>
         </div>
       )}
@@ -65,16 +65,16 @@ export function AnnotatedFigure({
         onClick={(e) => onOpenLightbox(item, e.currentTarget)}
         aria-label={`${uiCopy.caseStudy.lightbox.openLabel[locale]}: ${captionText}`}
         data-testid={`case-study-figure-${item.slot}`}
-        className={`group relative block w-full p-0 text-start overflow-hidden border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#0D0D0F] cursor-zoom-in min-h-[44px] ${
+        className={`group relative block w-full p-0 text-start overflow-hidden border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#0D0D0F] dark:focus-visible:outline-[#F4F4F5] cursor-zoom-in min-h-[44px] ${
           isDarkSurface
             ? decisionText
-              ? 'border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F]'
+              ? 'border-[#0D0D0F] dark:border-[#27272A] hover:ring-1 hover:ring-[#0D0D0F] dark:hover:ring-[#F4F4F5]'
               : `rounded-xl ${item.borderClass ?? 'border-[#27272A] hover:border-zinc-500'}`
             : item.surfaceVariant === 'light'
-              ? `${item.rounded ? 'rounded-xl ' : ''}border-[#E4E4E7] hover:border-[#0D0D0F] ${useCustomDiagram ? 'bg-white' : 'bg-[#F7F7F7]'}`
+              ? `${item.rounded ? 'rounded-xl ' : ''}border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0D0D0F] dark:hover:border-[#F4F4F5] ${useCustomDiagram ? 'bg-white dark:bg-[#121215]' : 'bg-[#F7F7F7] dark:bg-[#121215]'}`
               : decisionText
-                ? 'border-[#0D0D0F] hover:ring-1 hover:ring-[#0D0D0F] bg-[#F7F7F7]'
-                : 'border-[#E4E4E7] hover:border-[#0D0D0F] bg-[#F7F7F7]'
+                ? 'border-[#0D0D0F] dark:border-[#27272A] hover:ring-1 hover:ring-[#0D0D0F] dark:hover:ring-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215]'
+                : 'border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0D0D0F] dark:hover:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215]'
         }`}
         style={{
           ...(useCustomDiagram ? {} : { aspectRatio: `${item.width} / ${item.height}` }),
@@ -159,15 +159,15 @@ export function AnnotatedFigure({
             isDarkSurface
               ? 'rounded-lg bg-[#141417]/85 border-[#27272A] text-white backdrop-blur-sm opacity-85 group-hover:opacity-100 group-hover:border-white/50'
               : item.expandBackdrop === 'frosted'
-                ? `${item.rounded ? 'rounded-lg ' : ''}bg-white/90 backdrop-blur-sm border-zinc-200 shadow-sm text-[#0D0D0F] opacity-90 group-hover:opacity-100 group-hover:border-[#0D0D0F]`
-                : `${item.rounded ? 'rounded-lg ' : ''}bg-white/90 border-[#E4E4E7] text-[#0D0D0F] opacity-80 group-hover:opacity-100 group-hover:border-[#0D0D0F]`
+                ? `${item.rounded ? 'rounded-lg ' : ''}bg-white/90 dark:bg-[#121215]/90 backdrop-blur-sm border-zinc-200 dark:border-[#27272A] shadow-sm text-[#0D0D0F] dark:text-[#F4F4F5] opacity-90 group-hover:opacity-100 group-hover:border-[#0D0D0F] dark:group-hover:border-[#F4F4F5]`
+                : `${item.rounded ? 'rounded-lg ' : ''}bg-white/90 dark:bg-[#121215]/90 border-[#E4E4E7] dark:border-[#27272A] text-[#0D0D0F] dark:text-[#F4F4F5] opacity-80 group-hover:opacity-100 group-hover:border-[#0D0D0F] dark:group-hover:border-[#F4F4F5]`
           }`}
         >
           <Expand className="w-3.5 h-3.5" />
         </span>
       </button>
 
-      <figcaption className="mt-3 text-xs sm:text-sm text-[#52525B] leading-relaxed max-w-[70ch]">
+      <figcaption className="mt-3 text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed max-w-[70ch]">
         {captionText}
       </figcaption>
     </figure>

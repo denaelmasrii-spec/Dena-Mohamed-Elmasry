@@ -22,10 +22,10 @@ export function EmployerLogoTile({ company, logo }: EmployerLogoTileProps) {
 
   return (
     <div
-      className={`w-12 h-12 shrink-0 flex items-center justify-center border text-xs font-mono-label font-medium tracking-tight select-none ${
+      className={`w-12 h-12 shrink-0 flex items-center justify-center border text-xs font-mono-label font-medium tracking-tight select-none transition-colors duration-300 ${
         isDarkTile
-          ? 'bg-[#18181B] border-[#0D0D0F] text-white'
-          : 'bg-[#F4F4F5] border-[#E4E4E7] text-[#0D0D0F]'
+          ? 'bg-[#18181B] dark:bg-[#F4F4F5] border-[#0D0D0F] dark:border-[#F4F4F5] text-white dark:text-[#0B0B0D]'
+          : 'bg-[#F4F4F5] dark:bg-[#121215] border-[#E4E4E7] dark:border-[#27272A] text-[#0D0D0F] dark:text-[#F4F4F5]'
       }`}
       aria-label={company}
       title={company}

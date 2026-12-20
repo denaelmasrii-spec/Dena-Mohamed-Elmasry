@@ -31,6 +31,9 @@ export const HERO_SPOTLIGHT_RADIUS_PX = 150;
 export const HERO_MONOCHROME_RADIAL_GRADIENT =
   'radial-gradient(circle, rgba(13, 13, 15, 0.055) 0%, rgba(161, 161, 170, 0.03) 45%, transparent 75%)';
 
+export const HERO_MONOCHROME_RADIAL_GRADIENT_DARK =
+  'radial-gradient(circle, rgba(255, 255, 255, 0.055) 0%, rgba(161, 161, 170, 0.025) 45%, transparent 75%)';
+
 export const HERO_BACKDROP_NODES: readonly HeroBackdropNode[] = [
   { id: 'hero-node-01', kind: 'sparkle', tone: 'ink', xPct: 5, yPct: 4.5, sizePx: 14, durationSec: 5.2, delaySec: -0.8 },
   { id: 'hero-node-02', kind: 'plus', tone: 'silver', xPct: 21, yPct: 4, sizePx: 12, durationSec: 4.6, delaySec: -2.1 },

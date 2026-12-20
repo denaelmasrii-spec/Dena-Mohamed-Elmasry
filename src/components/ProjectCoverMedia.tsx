@@ -36,11 +36,10 @@ export function ProjectCoverMedia({
 
     const borderSurfaceClass =
       project.coverBorder === 'light'
-        ? 'border-zinc-200 bg-zinc-100'
+        ? 'border-zinc-200 dark:border-[#27272A] bg-zinc-100 dark:bg-[#18181B]'
         : 'border-zinc-800 bg-[#262626]';
 
-    const aspectClass =
-      project.slug === '3keys' ? 'aspect-[16/9]' : 'aspect-[16/10]';
+    const aspectClass = 'aspect-[16/10]';
 
     return (
       <div

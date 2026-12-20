@@ -12,6 +12,7 @@ export const portfolioData = portfolioRaw as PortfolioContent;
 
 export type AppRoute =
   | { view: 'home'; locale: Locale }
+  | { view: 'contact'; locale: Locale }
   | { view: 'case-study'; slug: string; locale: Locale };
 
 const FEATURED_ORDER = ['mini-market', '3keys', 'wessam'];
@@ -90,6 +91,10 @@ export function parseRoute(pathname: string, fallbackLocale: Locale = 'en'): App
   const locale: Locale = isArPrefix ? 'ar' : fallbackLocale;
   const withoutLocale = isArPrefix ? clean.replace(/^\/ar/, '') || '/' : clean;
 
+  if (withoutLocale === '/contact') {
+    return { view: 'contact', locale };
+  }
+
   const workMatch = withoutLocale.match(/^\/(?:work|projects)\/([^/]+)$/);
   if (workMatch) {
     return { view: 'case-study', slug: decodeURIComponent(workMatch[1]), locale };
@@ -100,6 +105,9 @@ export function parseRoute(pathname: string, fallbackLocale: Locale = 'en'): App
 
 export function buildPath(route: AppRoute): string {
   const prefix = route.locale === 'ar' ? '/ar' : '';
+  if (route.view === 'contact') {
+    return `${prefix}/contact`;
+  }
   if (route.view === 'case-study') {
     return `${prefix}/work/${encodeURIComponent(route.slug)}`;
   }

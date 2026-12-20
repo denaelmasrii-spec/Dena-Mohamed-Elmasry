@@ -108,19 +108,19 @@ export function MediaLightbox({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[1080px] bg-white border border-[#0D0D0F] text-[#0D0D0F] flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="w-full max-w-[1080px] bg-white dark:bg-[#121215] border border-[#0D0D0F] dark:border-[#27272A] text-[#0D0D0F] dark:text-[#F4F4F5] flex flex-col max-h-[92vh] overflow-hidden">
         {/* Top Bar */}
-        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 border-b border-[#E4E4E7] bg-[#F7F7F7]">
+        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#F7F7F7] dark:bg-[#0B0B0D]">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="font-mono-label text-xs text-[#0D0D0F] font-medium uppercase">
+            <span className="font-mono-label text-xs text-[#0D0D0F] dark:text-[#F4F4F5] font-medium uppercase">
               {activeItem.slot.replace('-', ' ')}
             </span>
             {activeIndex !== -1 && (
-              <span className="font-mono-label text-xs text-[#52525B] tabular-nums">
+              <span className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA] tabular-nums">
                 {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
               </span>
             )}
-            <span className="hidden sm:inline font-mono-label text-[11px] text-[#52525B]">
+            <span className="hidden sm:inline font-mono-label text-[11px] text-[#52525B] dark:text-[#71717A]">
               · {uiCopy.caseStudy.lightbox.escapeHint[locale]}
             </span>
           </div>
@@ -132,7 +132,7 @@ export function MediaLightbox({
                   type="button"
                   onClick={goPrev}
                   aria-label={uiCopy.caseStudy.lightbox.prevLabel[locale]}
-                  className="inline-flex items-center justify-center w-11 h-11 border border-[#E4E4E7] bg-white hover:border-[#0D0D0F] text-[#0D0D0F] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-11 h-11 border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#121215] hover:border-[#0D0D0F] dark:hover:border-[#F4F4F5] text-[#0D0D0F] dark:text-[#F4F4F5] transition-colors cursor-pointer"
                 >
                   <PrevIcon className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -140,7 +140,7 @@ export function MediaLightbox({
                   type="button"
                   onClick={goNext}
                   aria-label={uiCopy.caseStudy.lightbox.nextLabel[locale]}
-                  className="inline-flex items-center justify-center w-11 h-11 border border-[#E4E4E7] bg-white hover:border-[#0D0D0F] text-[#0D0D0F] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-11 h-11 border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#121215] hover:border-[#0D0D0F] dark:hover:border-[#F4F4F5] text-[#0D0D0F] dark:text-[#F4F4F5] transition-colors cursor-pointer"
                 >
                   <NextIcon className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -153,7 +153,7 @@ export function MediaLightbox({
               onClick={onClose}
               aria-label={uiCopy.caseStudy.lightbox.closeLabel[locale]}
               data-testid="lightbox-close-btn"
-              className="inline-flex items-center justify-center w-11 h-11 bg-[#0D0D0F] text-white border border-[#0D0D0F] hover:bg-white hover:text-[#0D0D0F] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-11 h-11 bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border border-[#0D0D0F] dark:border-[#F4F4F5] hover:bg-white hover:text-[#0D0D0F] dark:hover:bg-transparent dark:hover:text-[#F4F4F5] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -171,7 +171,7 @@ export function MediaLightbox({
         {/* Main Media Canvas */}
         <div
           className={`flex-1 overflow-auto flex items-center justify-center p-4 sm:p-6 ${
-            isDarkSurface ? '' : 'bg-[#F7F7F7]'
+            isDarkSurface ? '' : 'bg-[#F7F7F7] dark:bg-[#0B0B0D]'
           }`}
           style={
             isDarkSurface
@@ -224,8 +224,8 @@ export function MediaLightbox({
         </div>
 
         {/* Footer Caption */}
-        <div className="px-4 sm:px-6 py-4 border-t border-[#E4E4E7] bg-white">
-          <p className="text-sm text-[#0D0D0F] leading-relaxed max-w-[70ch]">
+        <div className="px-4 sm:px-6 py-4 border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#121215]">
+          <p className="text-sm text-[#0D0D0F] dark:text-[#D4D4D8] leading-relaxed max-w-[70ch]">
             {captionText}
           </p>
         </div>
