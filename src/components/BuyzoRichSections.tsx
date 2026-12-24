@@ -255,7 +255,7 @@ const INTENDED_BENEFITS: BilingualString[] = [
 
 export function BuyzoContextExtras({ locale }: { locale: Locale }) {
   return (
-    <div className="space-y-3 pt-2 max-w-[70ch]">
+    <div className="space-y-3 pt-2 w-full max-w-none">
       <h3 className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA]">
         {locale === 'ar' ? 'التجارب الأساسية السبع' : '7 core product experiences'}
       </h3>
@@ -345,7 +345,7 @@ export function BuyzoApproachExtras({ locale }: { locale: Locale }) {
               {bstring(decision.title, locale)}
             </h3>
           </div>
-          <p className="text-sm sm:text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed max-w-[70ch]">
+          <p className="text-sm sm:text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed w-full max-w-none">
             {bstring(decision.description, locale)}
           </p>
           <div className="border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#18181B] px-4 py-3 text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
@@ -426,7 +426,7 @@ export function BuyzoOutcomeExtras({ locale }: { locale: Locale }) {
           ? 'طريقة أكثر تنظيماً لإدارة دورة حياة المناقصة'
           : 'A more structured way to manage the tender lifecycle'}
       </h3>
-      <ul className="space-y-2.5 text-sm sm:text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed list-disc ps-5 marker:text-[#0D0D0F] dark:marker:text-[#F4F4F5] max-w-[70ch]">
+      <ul className="space-y-2.5 text-sm sm:text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-relaxed list-disc ps-5 marker:text-[#0D0D0F] dark:marker:text-[#F4F4F5] w-full max-w-none">
         {INTENDED_BENEFITS.map((item, idx) => (
           <li key={idx}>{bstring(item, locale)}</li>
         ))}

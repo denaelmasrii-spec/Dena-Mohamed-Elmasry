@@ -32,10 +32,6 @@ export function Header({
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    if (id === 'contact' && onNavigateContact) {
-      onNavigateContact();
-      return;
-    }
     onNavigateHome(id);
   };
 
@@ -67,16 +63,8 @@ export function Header({
         {/* Zone 2: Concise single-line navigation anchors */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-6 lg:gap-8">
           {portfolioData.nav.items.map((item) => {
-            const isActive =
-              item.id === 'contact'
-                ? isContact || (isHome && activeSection === 'contact')
-                : isHome && activeSection === item.id;
-            const href =
-              item.id === 'contact'
-                ? locale === 'ar'
-                  ? '/ar/contact'
-                  : '/contact'
-                : `#${item.id}`;
+            const isActive = isHome && activeSection === item.id;
+            const href = `#${item.id}`;
             return (
               <a
                 key={item.id}
@@ -214,12 +202,7 @@ export function Header({
         <div className="md:hidden border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#0B0B0D] px-5 py-5 space-y-3 transition-colors duration-300">
           <nav aria-label="Mobile" className="flex flex-col space-y-1">
             {portfolioData.nav.items.map((item) => {
-              const href =
-                item.id === 'contact'
-                  ? locale === 'ar'
-                    ? '/ar/contact'
-                    : '/contact'
-                  : `#${item.id}`;
+              const href = `#${item.id}`;
               return (
                 <a
                   key={item.id}

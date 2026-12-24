@@ -7,9 +7,10 @@ import { Reveal } from './MotionPrimitives';
 
 interface ContactFooterProps {
   locale: Locale;
+  onNavigateContact: () => void;
 }
 
-export function ContactFooter({ locale }: ContactFooterProps) {
+export function ContactFooter({ locale, onNavigateContact }: ContactFooterProps) {
   const [copied, setCopied] = useState(false);
   const { contact, person } = portfolioData;
 
@@ -52,37 +53,57 @@ export function ContactFooter({ locale }: ContactFooterProps) {
               {bstring(contact.availability, locale)}
             </p>
 
-            {/* Copyable email control */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                data-testid="copy-email-btn"
-                className="inline-flex items-center justify-between sm:justify-start gap-3 bg-white text-[#0D0D0F] border-[1.5px] border-white hover:bg-[#0D0D0F] hover:text-white px-5 py-3 text-sm font-mono-label transition-colors duration-150 cursor-pointer min-h-[44px]"
-              >
-                <span className="truncate">{person.email}</span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium border-s border-current/25 ps-3 shrink-0">
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{uiCopy.contact.copied[locale]}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{uiCopy.contact.copyEmail[locale]}</span>
-                    </>
-                  )}
-                </span>
-              </button>
+            {/* Action buttons: email + Download CV side-by-side, Send a message spanning exact combined width below */}
+            <div className="w-full sm:w-fit flex flex-col">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  data-testid="copy-email-btn"
+                  className="inline-flex items-center justify-between sm:justify-start gap-3 bg-white text-[#0D0D0F] border-[1.5px] border-white hover:bg-[#0D0D0F] hover:text-white px-5 py-3 text-sm font-mono-label transition-colors duration-150 cursor-pointer min-h-[44px] whitespace-nowrap"
+                >
+                  <span className="truncate">{person.email}</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium border-s border-current/25 ps-3 shrink-0">
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{uiCopy.contact.copied[locale]}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{uiCopy.contact.copyEmail[locale]}</span>
+                      </>
+                    )}
+                  </span>
+                </button>
+
+                <a
+                  href={person.cv}
+                  download="Dena_Elmasry_CV.pdf"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-white/40 hover:border-white hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+                >
+                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{bstring(portfolioData.nav.cvButton, locale)}</span>
+                </a>
+              </div>
 
               <a
-                href={person.cv}
-                download="Dena_Elmasry_CV.pdf"
-                className="inline-flex items-center justify-center gap-2 bg-[#0D0D0F] text-white border-[1.5px] border-white/40 hover:border-white hover:bg-white hover:text-[#0D0D0F] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+                href={locale === 'ar' ? '/ar/contact' : '/contact'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateContact();
+                }}
+                data-testid="footer-send-message-btn"
+                className="group mt-3 w-full border border-white/80 text-white hover:bg-white hover:text-[#0D0D0F] py-3 px-5 text-[13px] font-medium flex items-center justify-center gap-2 transition-all duration-150 whitespace-nowrap min-h-[44px] cursor-pointer"
               >
-                <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{bstring(portfolioData.nav.cvButton, locale)}</span>
+                <span>{uiCopy.contact.sendMessage[locale]}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                >
+                  →
+                </span>
               </a>
             </div>
           </div>

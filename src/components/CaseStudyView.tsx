@@ -113,7 +113,9 @@ export function CaseStudyView({
 
   const clientLabel = localizeField(project.client, projectClientAr, locale);
   const roleLabel = localizeField(project.role, projectRoleAr, locale);
-  const industryLabel = localizeField(project.industry, projectIndustryAr, locale);
+  const industryLabel = content.industryOverride
+    ? bstring(content.industryOverride, locale)
+    : localizeField(project.industry, projectIndustryAr, locale);
   const statusLabel = localizeField(project.status, projectStatusAr, locale);
   const durationLabel = project.duration
     ? localizeField(project.duration, projectDurationAr, locale)
@@ -148,18 +150,18 @@ export function CaseStudyView({
             <span className="tabular-nums">{project.year}</span>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div className="max-w-[70ch]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 lg:gap-12 mb-10">
+            <div className="flex-1 min-w-0 w-full max-w-none">
               <h1 className="font-editorial type-h1 tracking-tight font-medium text-[#0D0D0F] dark:text-[#F4F4F5] mb-4">
                 {project.title}
               </h1>
               {content.subtitle && (
-                <p className="font-editorial type-h3 text-[#0D0D0F]/85 dark:text-[#D4D4D8] mb-4 max-w-[60ch]">
+                <p className="font-editorial type-h3 text-[#0D0D0F]/85 dark:text-[#D4D4D8] mb-4 w-full max-w-none">
                   {bstring(content.subtitle, locale)}
                 </p>
               )}
-              <p className="text-lg sm:text-xl text-[#52525B] dark:text-[#A1A1AA] leading-relaxed max-w-[70ch]">
-                {bstring(project.oneLiner, locale)}
+              <p className="text-[16px] leading-[1.6] text-zinc-600 dark:text-zinc-400 w-full max-w-none">
+                {bstring(content.leadOverride ?? project.oneLiner, locale)}
               </p>
             </div>
 
@@ -169,7 +171,7 @@ export function CaseStudyView({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="view-live-btn"
-                className="inline-flex items-center gap-2 bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border-[1.5px] border-[#0D0D0F] dark:border-[#F4F4F5] hover:bg-white hover:text-[#0D0D0F] dark:hover:bg-transparent dark:hover:text-[#F4F4F5] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start lg:self-end min-h-[44px]"
+                className="inline-flex items-center gap-2 bg-[#0D0D0F] dark:bg-[#F4F4F5] text-white dark:text-[#0B0B0D] border-[1.5px] border-[#0D0D0F] dark:border-[#F4F4F5] hover:bg-white hover:text-[#0D0D0F] dark:hover:bg-transparent dark:hover:text-[#F4F4F5] px-6 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start md:self-end min-h-[44px]"
               >
                 <span>{uiCopy.caseStudy.viewLive[locale]}</span>
                 <ArrowUpRight className="w-4 h-4 rtl:rotate-270" aria-hidden="true" />
@@ -275,26 +277,41 @@ export function CaseStudyView({
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#E4E4E7] dark:border-[#27272A] divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-[#E4E4E7] dark:divide-[#27272A]">
             {[
-              { label: uiCopy.caseStudy.calloutPattern[locale], value: content.callouts.pattern },
-              { label: uiCopy.caseStudy.calloutStructure[locale], value: content.callouts.structure },
-              { label: uiCopy.caseStudy.calloutSystem[locale], value: content.callouts.system },
+              {
+                label: content.calloutLabels?.pattern
+                  ? bstring(content.calloutLabels.pattern, locale)
+                  : uiCopy.caseStudy.calloutPattern[locale],
+                value: content.callouts.pattern,
+              },
+              {
+                label: content.calloutLabels?.structure
+                  ? bstring(content.calloutLabels.structure, locale)
+                  : uiCopy.caseStudy.calloutStructure[locale],
+                value: content.callouts.structure,
+              },
+              {
+                label: content.calloutLabels?.system
+                  ? bstring(content.calloutLabels.system, locale)
+                  : uiCopy.caseStudy.calloutSystem[locale],
+                value: content.callouts.system,
+              },
             ].map((callout, idx) => (
               <div key={idx} className="py-6 md:px-6 first:ps-0 last:pe-0">
                 <h2 className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA] mb-3">
                   {callout.label}
                 </h2>
-                <p className="text-sm text-[#0D0D0F] dark:text-[#D4D4D8] leading-relaxed max-w-[70ch]">
+                <p className="text-sm text-[#0D0D0F] dark:text-[#D4D4D8] leading-relaxed w-full max-w-none">
                   {bstring(callout.value, locale)}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215] p-6 sm:p-8 transition-colors duration-300">
+          <div className="w-full max-w-none border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215] p-6 sm:p-8 transition-colors duration-300">
             <h2 className="font-mono-label text-xs text-[#52525B] dark:text-[#A1A1AA] mb-3">
               {uiCopy.caseStudy.theIdeaTitle[locale]}
             </h2>
-            <p className="font-editorial type-h3 text-[#0D0D0F] dark:text-[#F4F4F5] max-w-[70ch]">
+            <p className="font-editorial type-h3 text-[#0D0D0F] dark:text-[#F4F4F5] w-full max-w-none">
               {bstring(content.theIdea, locale)}
             </p>
           </div>
@@ -345,10 +362,13 @@ export function CaseStudyView({
                 <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.context[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
-                  {content.sections.context.map((p, i) => (
-                    <p key={i}>{bstring(p, locale)}</p>
-                  ))}
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                  {content.sections.context
+                    .map((p) => bstring(p, locale))
+                    .filter((text) => text.trim().length > 0)
+                    .map((text, i) => (
+                      <p key={i}>{text}</p>
+                    ))}
                 </div>
                 {isBuyzo && <BuyzoContextExtras locale={locale} />}
                 {beforeMedia && (
@@ -366,10 +386,13 @@ export function CaseStudyView({
                 <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.research[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
-                  {content.sections.research.map((p, i) => (
-                    <p key={i}>{bstring(p, locale)}</p>
-                  ))}
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                  {content.sections.research
+                    .map((p) => bstring(p, locale))
+                    .filter((text) => text.trim().length > 0)
+                    .map((text, i) => (
+                      <p key={i}>{text}</p>
+                    ))}
                 </div>
                 {isBuyzo && <BuyzoResearchExtras locale={locale} />}
                 {decision1Media && (
@@ -387,10 +410,13 @@ export function CaseStudyView({
                 <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.approach[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
-                  {content.sections.approach.map((p, i) => (
-                    <p key={i}>{bstring(p, locale)}</p>
-                  ))}
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                  {content.sections.approach
+                    .map((p) => bstring(p, locale))
+                    .filter((text) => text.trim().length > 0)
+                    .map((text, i) => (
+                      <p key={i}>{text}</p>
+                    ))}
                 </div>
 
                 {isBuyzo && <BuyzoApproachExtras locale={locale} />}
@@ -430,10 +456,13 @@ export function CaseStudyView({
                 <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.solution[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
-                  {content.sections.solution.map((p, i) => (
-                    <p key={i}>{bstring(p, locale)}</p>
-                  ))}
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                  {content.sections.solution
+                    .map((p) => bstring(p, locale))
+                    .filter((text) => text.trim().length > 0)
+                    .map((text, i) => (
+                      <p key={i}>{text}</p>
+                    ))}
                 </div>
 
                 {systemMedia && (
@@ -469,29 +498,79 @@ export function CaseStudyView({
                 <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.outcome[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
-                  {content.sections.outcome.map((p, i) => (
-                    <p key={i}>{bstring(p, locale)}</p>
-                  ))}
-                </div>
+                {(() => {
+                  const outcomeParagraphs = content.sections.outcome
+                    .map((p) => bstring(p, locale))
+                    .filter((text) => text.trim().length > 0);
+                  const customCallout = content.outcomeCallout;
+                  const renderCustomCallout = () =>
+                    customCallout ? (
+                      <div
+                        data-testid="outcome-custom-callout"
+                        className="w-full max-w-none bg-[#F4F4F5] dark:bg-[#18181B] border-l-2 rtl:border-l-0 rtl:border-r-2 border-[#0D0D0F] dark:border-[#F4F4F5] p-6 transition-colors duration-300"
+                      >
+                        <p className="text-[14px] font-semibold text-[#0D0D0F] dark:text-[#F4F4F5] mb-1.5">
+                          {bstring(customCallout.title, locale)}
+                        </p>
+                        <p className="text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400 mb-3">
+                          {bstring(customCallout.body, locale)}
+                        </p>
+                        <p className="text-[12px] font-mono text-zinc-400 dark:text-zinc-500">
+                          {bstring(customCallout.footer, locale)}
+                        </p>
+                      </div>
+                    ) : null;
 
-                {isBuyzo && <BuyzoOutcomeExtras locale={locale} />}
+                  if (customCallout && customCallout.placement === 'afterFirst' && outcomeParagraphs.length > 0) {
+                    const [firstParagraph, ...restParagraphs] = outcomeParagraphs;
+                    return (
+                      <>
+                        <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                          <p>{firstParagraph}</p>
+                        </div>
+                        {renderCustomCallout()}
+                        {restParagraphs.length > 0 && (
+                          <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                            {restParagraphs.map((text, i) => (
+                              <p key={i}>{text}</p>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    );
+                  }
+
+                  return (
+                    <>
+                      <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                        {outcomeParagraphs.map((text, i) => (
+                          <p key={i}>{text}</p>
+                        ))}
+                      </div>
+                      {customCallout && customCallout.placement !== 'afterExtras' && renderCustomCallout()}
+                      {isBuyzo && <BuyzoOutcomeExtras locale={locale} />}
+                      {customCallout && customCallout.placement === 'afterExtras' && renderCustomCallout()}
+                    </>
+                  );
+                })()}
 
                 {/* Honest outcome notice (zero invented metrics) */}
-                <div
-                  data-testid="outcome-honesty-notice"
-                  className="border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215] p-6 transition-colors duration-300"
-                >
-                  <p className="font-mono-label text-xs text-[#0D0D0F] dark:text-[#F4F4F5] font-medium mb-2">
-                    {uiCopy.caseStudy.noMetricsBadge[locale]}
-                  </p>
-                  <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed max-w-[70ch]">
-                    {bstring(content.outcomeNotice, locale)}
-                  </p>
-                  <p className="text-xs font-mono-label text-[#52525B] dark:text-[#71717A] mt-3">
-                    {uiCopy.caseStudy.metaStatus[locale]}: {statusLabel}
-                  </p>
-                </div>
+                {!content.hideOutcomeNotice && !content.outcomeCallout && (
+                  <div
+                    data-testid="outcome-honesty-notice"
+                    className="w-full max-w-none border-s-2 border-[#0D0D0F] dark:border-[#F4F4F5] bg-[#F7F7F7] dark:bg-[#121215] p-6 transition-colors duration-300"
+                  >
+                    <p className="font-mono-label text-xs text-[#0D0D0F] dark:text-[#F4F4F5] font-medium mb-2">
+                      {uiCopy.caseStudy.noMetricsBadge[locale]}
+                    </p>
+                    <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed w-full max-w-none">
+                      {bstring(content.outcomeNotice, locale)}
+                    </p>
+                    <p className="text-xs font-mono-label text-[#52525B] dark:text-[#71717A] mt-3">
+                      {uiCopy.caseStudy.metaStatus[locale]}: {statusLabel}
+                    </p>
+                  </div>
+                )}
               </section>
 
               {/* 06 Reflection */}
@@ -499,10 +578,13 @@ export function CaseStudyView({
                 <h2 className="font-editorial type-h2 font-medium text-[#0D0D0F] dark:text-[#F4F4F5]">
                   {uiCopy.caseStudy.toc.reflection[locale]}
                 </h2>
-                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] max-w-[70ch]">
-                  {content.sections.reflection.map((p, i) => (
-                    <p key={i}>{bstring(p, locale)}</p>
-                  ))}
+                <div className="space-y-4 text-base text-[#0D0D0F]/90 dark:text-[#D4D4D8] leading-[1.7] w-full max-w-none">
+                  {content.sections.reflection
+                    .map((p) => bstring(p, locale))
+                    .filter((text) => text.trim().length > 0)
+                    .map((text, i) => (
+                      <p key={i}>{text}</p>
+                    ))}
                 </div>
               </section>
             </div>

@@ -107,6 +107,16 @@ html[lang="ar"] .font-newsreader {
   line-height: 1.32;
 }
 
+/* Sculpted frosted glass edge stroke for Hero greeting */
+.hero-glass-text {
+  -webkit-text-stroke: 0.6px rgba(161, 161, 170, 0.35);
+  paint-order: stroke fill;
+}
+
+.dark .hero-glass-text {
+  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.28);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .project-thumb-cursor-zone {
     cursor: none;

@@ -1,165 +1,499 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/Producer (pypdf)
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Type /Pages
+/Count 2
+/Kids [ 11 0 R 15 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 4 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://www.linkedin.com/in/dena-mohamed-elmasry-78a9b2147/)
->> /Border [ 0 0 0 ] /Rect [ 225.9893 719.3354 267.5693 732.5354 ] /Subtype /Link /Type /Annot
+/Length 5625
 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 62.69291 758.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 5 Tm /F2 27 Tf 32 TL 78.89838 0 Td (Dena Mohamed Elmasry) Tj T* -78.89838 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 739.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F1 11 Tf 15 TL 79.60838 0 Td (denaelmasry@icloud.com | +201559880992 | Alexandria, Egypt) Tj T* -79.60838 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 717.5354 cm
+q
+.101961 .337255 .784314 RG
+n 140.1689 2.625 m 181.7489 2.625 l S
+n 190.7249 2.625 m 234.1419 2.625 l S
+n 243.1179 2.625 m 283.4659 2.625 l S
+n 292.4419 2.625 m 329.7209 2.625 l S
+BT 1 0 0 1 0 4 Tm 140.1689 0 Td 15 TL /F1 11 Tf .101961 .337255 .784314 rg (LinkedIn) Tj 0 0 0 rg ( | ) Tj .101961 .337255 .784314 rg (Behance) Tj 0 0 0 rg ( | ) Tj .101961 .337255 .784314 rg (Portfolio) Tj 0 0 0 rg ( | ) Tj .101961 .337255 .784314 rg (Upwork) Tj T* -140.1689 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 684.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 14 Tf 18 TL (Summary) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 599.1354 cm
+q
+BT 1 0 0 1 0 70.4 Tm 13.4 TL /F2 10 Tf 0 0 0 rg (Senior UI/UX designer) Tj /F1 10 Tf ( with ) Tj /F2 10 Tf (five years) Tj /F1 10 Tf ( of experience designing ) Tj /F2 10 Tf (complex digital products) Tj /F1 10 Tf (: multi-role) Tj T* -0.10216 Tw (SaaS platforms, dashboards, marketplaces and mobile apps. I lead design from user research and journey) Tj T* 0 Tw (mapping through wireframes, prototypes, high-fidelity UI and developer handoff. I build design systems in) Tj T* -0.12314 Tw (Figma with variables and components, and I know HTML, CSS and responsive design well enough to work) Tj T* 0 Tw (closely with engineers. I have published two apps on the App Store, and I design in Arabic \(RTL\) and) Tj T* (English. I work independently in remote teams and write down my reasoning so others can follow it.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 566.1354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 14 Tf 18 TL (Skills) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 373.5354 cm
+q
+BT 1 0 0 1 0 177.6 Tm 13.4 TL /F2 10 Tf 0 0 0 rg (UX Design:) Tj /F1 10 Tf ( User research, interviews, personas, journey mapping, user flows, information architecture,) Tj T* (wireframing, interaction design, usability testing) Tj  T* /F2 10 Tf (UI and Visual Design:) Tj /F1 10 Tf ( Polished, consistent, accessible interfaces, typography, layout, colour, mockups,) Tj T* (interactive prototypes) Tj  T* /F2 10 Tf (Tools:) Tj /F1 10 Tf ( Figma \(components, variants, Auto Layout, variables, Dev Mode, prototyping\), Figma Make) Tj  T* /F2 10 Tf (Complex Products and SaaS:) Tj /F1 10 Tf ( Multi-role platforms \(up to 9 user roles\), dashboards, admin panels,) Tj T* (permissions, data tables, subscription flows, marketplaces) Tj  T* /F2 10 Tf (Design Systems:) Tj /F1 10 Tf ( Design tokens, reusable components, interaction patterns, usage guidelines, design) Tj T* (standards) Tj  T* /F2 10 Tf (Front-End Foundations:) Tj /F1 10 Tf ( HTML, CSS, responsive design, design-to-code with design tokens) Tj  T* /F2 10 Tf (Accessibility:) Tj /F1 10 Tf ( WCAG principles, colour contrast, touch-target sizes, inclusive design, Arabic RTL and) Tj T* (English) Tj  T* /F2 10 Tf (AI-Powered Workflow:) Tj /F1 10 Tf ( Figma Make, Claude, ChatGPT, Lovable, Codex, Figma MCP with Claude Code) Tj  T* /F2 10 Tf (Collaboration:) Tj /F1 10 Tf ( Product managers, developers, project managers, handoff and QA, agile sprints with Jira) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 340.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 14 Tf 18 TL (Experience) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 315.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 10.5 Tf 14 TL (Feb 2026 \226 Present) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 301.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 10.5 Tf 14 TL (Senior User Experience Designer at AL Master) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 274.7354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.8 Tm /F1 10 Tf 13.4 TL (Design 3KEYS, a Saudi real estate brokerage platform, in Arabic \(RTL\) and English, from user flows to) Tj T* (high-fidelity prototypes and developer specifications.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 249.7354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 10.5 Tf 14 TL (Jun 2026 \226 Present) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 235.7354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 10.5 Tf 14 TL (Product Designer at Mixed Miles \(for Mahsad\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 195.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 30.2 Tm /F1 10 Tf 13.4 TL (Designed the MVP1 of a community and events app for iOS, Android and web: onboarding, event details) Tj T* (with clear gated states \(join, request to join, verification needed\), membership checkout and QR tickets.) Tj T* (Built the design system foundation with semantic color tokens and reusable components.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 170.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 10.5 Tf 14 TL (Dec 2023 \226 Present) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 156.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 10.5 Tf 14 TL (Product Designer \(Part-time\) at United Diamond Technology) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 76.13543 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 70.4 Tm /F1 10 Tf 13.4 TL (Designed PEIP, a multi-role SaaS platform with permissions per role and surveys collected through AI) Tj T* -0.10317 Tw (calls and SMS. I used Figma Make for the first wireframes, then turned the final frames into a working build) Tj T* 0 Tw (with Lovable and Codex using a tokens file. Designed a logistics platform for Global Company in Arabic) Tj T* (and English, with customer, carrier and admin dashboards and a mobile app for tracking drivers and) Tj T* (orders, as the only designer. Also designed automotive projects including V Car and a car system admin) Tj T* (panel.) Tj T* ET
+Q
+Q
+ 
+
+endstream
 endobj
 5 0 obj
 <<
+/Type /Annot
+/Subtype /Link
+/Rect [ 202.8618 719.3354 244.4418 732.5354 ]
+/Border [ 0 0 0 ]
 /A <<
-/S /URI /Type /Action /URI (https://www.behance.net/Denaelmasrii)
->> /Border [ 0 0 0 ] /Rect [ 276.5453 719.3354 319.9623 732.5354 ] /Subtype /Link /Type /Annot
+/S /URI
+/URI (https\072\057\057www\056linkedin\056com\057in\057dena\055mohamed\055elmasry\05578a9b2147\057)
+>>
 >>
 endobj
 6 0 obj
 <<
+/Type /Annot
+/Subtype /Link
+/Rect [ 253.4178 719.3354 296.8348 732.5354 ]
+/Border [ 0 0 0 ]
 /A <<
-/S /URI /Type /Action /URI (https://dena-elmasry-ux-ui-product-designer.ai.studio/)
->> /Border [ 0 0 0 ] /Rect [ 328.9383 719.3354 369.2863 732.5354 ] /Subtype /Link /Type /Annot
+/S /URI
+/URI (https\072\057\057www\056behance\056net\057Denaelmasrii)
+>>
 >>
 endobj
 7 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R ] /Contents 18 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 17 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/Type /Annot
+/Subtype /Link
+/Rect [ 305.8108 719.3354 346.1588 732.5354 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/URI (https\072\057\057dena\055elmasry\056ai\056studio\057)
+>>
 >>
 endobj
 8 0 obj
 <<
+/Type /Annot
+/Subtype /Link
+/Rect [ 355.1348 719.3354 392.4138 732.5354 ]
+/Border [ 0 0 0 ]
 /A <<
-/S /URI /Type /Action /URI (https://apps.apple.com/us/app/mini-market/id6758721103)
->> /Border [ 0 0 0 ] /Rect [ 149.3729 295.7354 193.8429 307.7354 ] /Subtype /Link /Type /Annot
+/S /URI
+/URI (https\072\057\057www\056upwork\056com\057freelancers\057\176014314401cdfab530f)
+>>
 >>
 endobj
 9 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://apps.apple.com/us/app/glimsy/id6760507522)
->> /Border [ 0 0 0 ] /Rect [ 270.5629 282.3354 315.0329 294.3354 ] /Subtype /Link /Type /Annot
+/Length 6393
 >>
+stream
+q q 1 0 0 1 62.69291 776.5354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm <4d617220323032352096204665622032303236>Tj T* ET Q q 1 0 0 1 62.69291 762.5354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm (Senior UX/UI Designer at ProCrew)Tj T* ET Q q 1 0 0 1 62.69291 655.3354 cm 0 0 0 rg BT 13.4 TL/F1 10 Tf 1 0 0 1 0 97.2 Tm (Designed Qa3aa, a Saudi event-hall marketplace for the client Amami, end to end from the BRD and user)Tj T* (flows to a styleguide and every screen in Arabic RTL: search, tiered packages with add-ons, an availability)Tj T* (calendar and payment with the cancellation policy shown before paying, plus separate dashboards for)Tj T* (owners, providers and admin. Designed Mini Market as the sole designer in 90 days \(chat-first ordering)Tj T* (and a stock and expiry dashboard, live on the App Store\), Glimsy, an Arabic-first social app designed in)Tj T* (three weeks \(live on the App Store, Google Play and AppGallery\), and Wessam, a legal committee)Tj T* (management system for a Saudi government ministry with 9 user roles. Worked in sprints with a product)Tj T* (owner and project managers on Jira.)Tj T* ET Q q 1 0 0 1 62.69291 630.3354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm <4d617920323032352096204e6f762032303235>Tj T* ET Q q 1 0 0 1 62.69291 616.3354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm (Product Designer at Skills Bank Middle East)Tj T* ET Q q 1 0 0 1 62.69291 589.5354 cm 0 0 0 rg BT 13.4 TL/F1 10 Tf 1 0 0 1 0 16.8 Tm (Designed the full Skills Bank website in English and Arabic \(RTL\) and worked with developers through)Tj T* (launch.)Tj T* ET Q q 1 0 0 1 62.69291 564.5354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm <4f637420323032322096204e6f762032303233>Tj T* ET Q q 1 0 0 1 62.69291 550.5354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm (UI/UX Designer at Blue Holding Co)Tj T* ET Q q 1 0 0 1 62.69291 510.3354 cm 0 0 0 rg BT 13.4 TL/F1 10 Tf 1 0 0 1 0 30.2 Tm (Worked in a team on Vocacy, Jaddahderm, Intelligencia, American Gulf School, AMS and eshtary.)Tj T* (Designed all Vocacy pages, built Design System V1.0 and delivered responsive screens for mobile, tablet)Tj T* (and desktop.)Tj T* ET Q q 1 0 0 1 62.69291 485.3354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm <3230323020962050726573656e74>Tj T* ET Q q 1 0 0 1 62.69291 471.3354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm (UI/UX Designer \(Freelance\) at Upwork and client referrals)Tj T* ET Q q 1 0 0 1 62.69291 457.9354 cm 0 0 0 rg BT 13.4 TL/F1 10 Tf 1 0 0 1 0 3.4 Tm (UI/UX design for web and mobile products, from wireframes to developer-ready files.)Tj T* ET Q q 1 0 0 1 62.69291 424.9354 cm 0 0 0 rg BT 18 TL/F2 14 Tf 1 0 0 1 0 4 Tm (UX Research)Tj T* ET Q q 1 0 0 1 62.69291 399.9354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm (Design challenge at Blue Holding, supervised by the team lead)Tj T* ET Q q 1 0 0 1 62.69291 385.9354 cm 0 0 0 rg BT 14 TL/F2 10.5 Tf 1 0 0 1 0 3.5 Tm (Banque Misr Money Transfer App: UX Case Study)Tj T* ET Q q 1 0 0 1 62.69291 345.7354 cm 0 0 0 rg BT -.020015 Tw 13.4 TL/F1 10 Tf 1 0 0 1 0 30.2 Tm (Ran a competitive analysis of four banking apps, interviewed five users, and built personas, a journey map)Tj T* 0 Tw (and a research plan with KPIs and the System Usability Scale. Two rounds of usability studies led to a)Tj T* (favourites list and simpler navigation for multiple transfers.)Tj T* ET Q q 1 0 0 1 62.69291 312.7354 cm 0 0 0 rg BT 18 TL/F2 14 Tf 1 0 0 1 0 4 Tm (Published and Live Work)Tj T* ET Q q 1 0 0 1 62.69291 227.3354 cm .101961 .337255 .784314 RG 86.68 69.15 m 131.15 69.15 l S 207.87 55.75 m 252.34 55.75 l S 176.74 42.35 m 234.54 42.35 l S 156.73 28.95 m 215.08 28.95 l S 110.6 15.55 m 152.84 15.55 l S 121.15 2.15 m 246.74 2.15 l S 0 0 0 rg BT 13.4 TL/F2 10 Tf 1 0 0 1 0 70.4 Tm (Mini Market)Tj/F1 10 Tf ( \(iOS\): )Tj .101961 .337255 .784314 rg (App Store)Tj 0 0 0 rg T*/F2 10 Tf (Glimsy)Tj/F1 10 Tf ( \(App Store, Google Play, AppGallery\): )Tj .101961 .337255 .784314 rg (App Store)Tj 0 0 0 rg T*/F2 10 Tf (Vocacy)Tj/F1 10 Tf ( \(website, design system V1.0\): )Tj .101961 .337255 .784314 rg (vocacy.co.uk)Tj 0 0 0 rg T*/F2 10 Tf (3KEYS)Tj/F1 10 Tf ( \(Saudi real estate, Arabic\): )Tj .101961 .337255 .784314 rg (3keysco.com)Tj 0 0 0 rg T*/F2 10 Tf (PEIP)Tj/F1 10 Tf ( \(vibe-coded build\): )Tj .101961 .337255 .784314 rg (Live build)Tj 0 0 0 rg T* .101961 .337255 .784314 rg/F1 10 Tf T* ET Q q 1 0 0 1 62.69291 170.3354 cm 0 0 0 rg BT 18 TL/F2 14 Tf 1 0 0 1 0 4 Tm (Education)Tj T* ET Q q 1 0 0 1 62.69291 98.3354 cm 0 0 0 rg BT 13.4 TL/F2 10 Tf 1 0 0 1 0 57 Tm (B.Sc. in Microbiology and Chemistry)Tj/F1 10 Tf <2c2044616d616e686f757220556e69766572736974792c203230313420962032303139202847504120332e343229>Tj T*/F2 10 Tf (Certificates:)Tj/F1 10 Tf ( Google UX Design Professional Certificate \(7 courses, Coursera\); Meta, Principles of UX/UI)Tj T* (Design; Microsoft, Designing for User Experience; Introduction to Front-End Development and HTML and)Tj T* (CSS in Depth \(Coursera, 2024\); UX Design: Research, Prototyping, Accessible Interactions \(Dec 2025\))Tj T*/F2 10 Tf (Languages:)Tj/F1 10 Tf ( Arabic \(native\), English \(professional working proficiency\))Tj T* ET Q Q
+
+q
+60 226.88977 255 15.5 re
+h
+1 1 1 RG 1 1 1 rg B
+Q
+
+q
+BT
+1 0 0 1 62.69291 230.73542 Tm
+/hebo 10 Tf 0 0 0 RG 0 0 0 rg [<536b696c6c732042616e6b>]TJ
+ET
+Q
+
+q
+BT
+1 0 0 1 116.05291 230.73542 Tm
+/helv 10 Tf 0 0 0 RG 0 0 0 rg [<202877656273697465293a20>]TJ
+ET
+Q
+
+q
+BT
+1 0 0 1 164.95291 230.73542 Tm
+/helv 10 Tf 0 .25 .85 RG 0 .25 .85 rg [<736b696c6c7362616e6b6d652e636f6d>]TJ
+ET
+Q
+
+q
+164.95291 229.23542 m
+243.8529 229.23542 l
+.45 w
+0 .25 .85 RG S
+Q
+
+q
+BT
+1 0 0 1 62.69291 217.33542 Tm
+/hebo 10 Tf 0 0 0 RG 0 0 0 rg [<506f7274666f6c696f>]TJ
+ET
+Q
+
+q
+BT
+1 0 0 1 103.80291 217.33542 Tm
+/helv 10 Tf 0 0 0 RG 0 0 0 rg [<3a20>]TJ
+ET
+Q
+
+q
+BT
+1 0 0 1 109.36291 217.33542 Tm
+/helv 10 Tf 0 .25 .85 RG 0 .25 .85 rg [<64656e612d656c6d617372792e61692e73747564696f>]TJ
+ET
+Q
+
+q
+109.36291 215.83539 m
+209.95291 215.83539 l
+.45 w
+0 .25 .85 RG S
+Q
+
+
+q
+BT
+1 0 0 1 62.69291 203.93542 Tm
+/hebo 10 Tf 0 0 0 RG 0 0 0 rg (Portfolio (Framer, previous)) Tj
+ET
+Q
+q
+BT
+1 0 0 1 194.38291 203.93542 Tm
+/helv 10 Tf 0 0 0 RG 0 0 0 rg (: ) Tj
+ET
+Q
+q
+BT
+1 0 0 1 199.94291 203.93542 Tm
+/helv 10 Tf 0 .25 .85 RG 0 .25 .85 rg (denaelmasry.framer.website) Tj
+ET
+Q
+q
+199.94291 202.43542 m
+325.53291 202.43542 l
+.45 w
+0 .25 .85 RG S
+Q
+
+endstream
 endobj
 10 0 obj
 <<
+/Type /Annot
+/Subtype /Link
+/Rect [ 199.9429 201.4354 325.5329 214.4354 ]
+/Border [ 0 0 0 ]
 /A <<
-/S /URI /Type /Action /URI (https://vocacy.co.uk)
->> /Border [ 0 0 0 ] /Rect [ 239.4329 268.9354 297.2329 280.9354 ] /Subtype /Link /Type /Annot
+/S /URI
+/URI (https\072\057\057denaelmasry\056framer\056website\057)
+>>
 >>
 endobj
 11 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://3keysco.com/ar)
->> /Border [ 0 0 0 ] /Rect [ 219.4229 255.5354 277.7729 267.5354 ] /Subtype /Link /Type /Annot
+/Type /Page
+/Annots [ 5 0 R 6 0 R 7 0 R 8 0 R ]
+/Contents 4 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 12 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Parent 2 0 R
 >>
 endobj
 12 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://peip-249851264760.europe-west2.run.app/)
->> /Border [ 0 0 0 ] /Rect [ 173.2929 242.1354 215.5329 254.1354 ] /Subtype /Link /Type /Annot
+/F1 13 0 R
+/F2 14 0 R
 >>
 endobj
 13 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://denaelmasry.framer.website/)
->> /Border [ 0 0 0 ] /Rect [ 183.8429 228.7354 309.4329 240.7354 ] /Subtype /Link /Type /Annot
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
 >>
 endobj
 14 0 obj
 <<
-/Annots [ 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R ] /Contents 19 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 17 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
 >>
 endobj
 15 0 obj
 <<
-/PageMode /UseNone /Pages 17 0 R /Type /Catalog
+/Type /Page
+/Annots [ 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 10 0 R ]
+/Contents 9 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font <<
+/F1 13 0 R
+/F2 14 0 R
+/hebo 22 0 R
+/helv 23 0 R
+>>
+>>
+/Rotate 0
+/Trans <<
+>>
+/Parent 2 0 R
 >>
 endobj
 16 0 obj
 <<
-/Author (Dena Mohamed Elmasry) /CreationDate (D:20261129101002+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261129101002+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Dena Elmasry - CV) /Trapped /False
+/Type /Annot
+/Subtype /Link
+/A <<
+/Type /Action
+/S /URI
+/URI (https\072\057\057apps\056apple\056com\057us\057app\057mini\055market\057id6758721103)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 149.3729 295.7354 193.8429 307.7354 ]
 >>
 endobj
 17 0 obj
 <<
-/Count 2 /Kids [ 7 0 R 14 0 R ] /Type /Pages
+/Type /Annot
+/Subtype /Link
+/A <<
+/Type /Action
+/S /URI
+/URI (https\072\057\057apps\056apple\056com\057us\057app\057glimsy\057id6760507522)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 270.5629 282.3354 315.0329 294.3354 ]
 >>
 endobj
 18 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2552
+/Type /Annot
+/Subtype /Link
+/A <<
+/Type /Action
+/S /URI
+/URI (https\072\057\057vocacy\056co\056uk)
 >>
-stream
-GatU4?$"c/&q0MXfLMd'=cq3HSuObnl<\h?)Ct(>N*d\?Oq<f[$\29"kPk7'!)O@EaWF6s1E))QY\/1+*pbq`*r\M#RH-d)k4Hhs87=pX-&);j:\,O:S=fb.(=k!k;)"M.PE87dEA31RII+l;SpRS?B/h&N%NWnYa+4gk,C<f<g#GQ^?p#=IA%\G3e9T@J7^mE_Eh:]jQ8>YODeT-(k!.8hiE?6W"+R5a`02"RoK=%9(HV!h%a618p@_llJDhQeY9M)!Pm3)hl$r>He-cM6a`uU19HsD+B)F/0;C,G3/m$fUlldI@p^H5&e:JZn]l5_8.>["]1`0%C)Y`9r:EMfk'bh/<+IW`9KY>c`Ef,2A?p&0FA9<T,;&BPu6.B'q(^8<+o$+2n0SoRXrMm@d$jMp*^$7Rn%0G^W&)BF6:OuRtlJ.3TJZ%+RMpF"1e3OArPNTBgj(h[@r&])IUbYT2$/&kNd"/+$1*$$q9;DgsieTG"dHK@cH-Z-5IG2VI1'th;`50Qj?Jr^AqoWtLHIg0os#XNmWT_h(0;&52.G&$/E9414KXfPQg'G$^qW[F,c;HcFg2a(_d<`>KrjCfZE(%?&<YVU0,>\gqW)'Bp$,\MJPt\6s*$+g?ngZHT>fhp`8a%=1;)kBI#&Z,<7qK]%-^F!MV+e'/P,T/Q&]Y,on1rsk:h>m7Kuc6YZIAn\;oVsDA#,qfI9)de;I%,IAF4PfOd.D@PDu0?RH";5PZ]M>Xk!c@i_'I6JPA+5UtM(-qc^)Pk=^s.9UICUm7p@N,L7W%6ssRUQV36I;2MB*U:8kG>a$Si*_2N\f(tY6jif+7O[1rB=m_c>W@W:&@+tUoVM@KUkdUBT9p[L#mbC0SLIKp/YVruL=[p&CSet$<W?)Q*Kmma-D7rMIX@0n8EWKE$*)fmr9^"?5f5.7@/]e(!iA<,Z\hd7S*M1uZ-toX566p[1q)H."Iq)jSCj%FhPs*HbDm<\mb"IbU_>j`4.\9;Na`*Pma#?WKG:GNTj]fB0=ut)G8J4"IVM$,11<U4=@=hS1(=Xr6^@H[`=f,Q7&<Gh:5TCa`N^gkSV=I(&^3@tPHW5Wig+;Y9@YUpR_)I[N#_jlI^=C0!R`f!_r?WY`m1ro#bQoKB*eNl.VEu>n,jd#K[Q4dIEQ`cfm;Y\$j1XF*@%#bapU4%o/r@n@=3uJqr0^.&Y:^Y%k+XgB"%FT8C+[5MDguK%]LsY9\PfM6DnD7=XfRK;L)X5\%qP6-Q$Vmf"5M>7.GRimk>Gpg(n.YIqbFcq>Z&(NdgGbi;hJau[0oJHdA`phY82r?rL7\Qgb!m2V_DB*RQ7FVd`'Msh_D:g7Pskn#aeV+.st7\*8YFG[4Rdt77sOi"j^@l!c;t/?mGSm\RB#`=*1jsM%ZZ.IEe@lm%3dckF(bNbT2>>h])C,XZaWTQf(FsaDK(bbi"7^MM3QUX3+"O@I\V(2NDI'Qs!3\iOVpm0^"c.lBSHTbT;37?DFFS@kldW4?)gn6&*'bVJV)`=e=2LFp2r'n^!-X#>di'M'uZZ4eZ^Q(r\>QARq(-cOEf'DFf]cEYkGqWt)AaU'o(+-+G=R?(]I(L+A)WT?q&:i2;IJZ5-lj=Cm>;Z"E.9Cu2!-q.PtI-O@cEL>j"**u_oN]f]$b/7T'e>V8c"K<GD3Y!D!3bBJBHqQ'B!5BpDi\?9fMR"F]UgC@m9>*P3QoXdrd($aWDI:mnNflT`fYS%FP[";MXZ.$&:Qd-X'?1A(:r+JXq&O'h#67C&.N:t+10Y6R"Xha:/X\0SYR%`aR\:W.104Ti.rF#7!Q>d\"Ru,AZ@Wu\WKI6]Mj^0E:#-Ft)@J^0!4&?"N$k%cX<)ti!1>+hHSPWT;h,^<7j:8$<'[gF)\%bbRl2,SE'<r7.(RS9G,>is]@Mk\3amW7"4ZnP[_%.C=<G">_\)Jo[jAso^otH&dK*Q2:debsVUBr<O."tt=4j*u_U7s6QrB(JTTYg&TP#m?3QH]sRA7Y`M&Qs)4h]U/XZagdLD_q4K/QuA&<P#obD*VP>'Dn*!j('FOCnYMGNhtg8AmPB[7:@j/^FR[WhSfE0,H>9E#=<@"o$h!h3R8L<XgKQ+=nC\T?%a#sO(:Y1)g5#Jc9'5\`]85s6bnc=7HW,pF,1u_],O/g2c;dT*8Rp(?tMBE=U1QGaa9U]B#ak4RGhQK"%J?=H/G#EA^6:V\ZL!AT>1`.mCco<6tGFB=Vh@ql4l,NaH$f#F3o*Jq/\B`?!bjY@dSqX3Z)se2Ht$drU)^-QV:\a8&!M3b8G1_a*U%N:9P2*kVsRX&W^@6nbqP9SXmD9E,"WIG6MF>[1ittD%F:(MUocW'5>.SJA1lh[S=Y1kiOidOL[+?E4C"Me4kMsi;*T/\*M_-ThC225YZJ?+WVC&7&'E!Yn0-1EWPL7;eF!l0BGp%*([WDe4L[JF,U>1;n/up6fIq#I:qmg[f1j9,D$]\3L2/e=\9dC<DoZrl!W5a72D7sGQ2:^BUW?j9cJjA.:B*Vk7HCUB]$R-TqTeS_.m'fjK?!5`dNncHhMANQHoI?D4!=5~>endstream
+/Border [ 0 0 0 ]
+/Rect [ 239.4329 268.9354 297.2329 280.9354 ]
+>>
 endobj
 19 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2422
+/Type /Annot
+/Subtype /Link
+/A <<
+/Type /Action
+/S /URI
+/URI (https\072\057\0573keysco\056com\057ar)
 >>
-stream
-Gatm<gN)>_&q'FTbbL_l\KZ1j55?6IG+r)ZZDl7[6p_O;,f'JR'`J!p!@@RTH)94Xjf2Tm5]gLJd*kf^:&K_Eh`)jl(t5CPOMZgn1CDl&S&Y2E4[/`*.,9dJ7R;50%79@Q\j<7EC#_:fDYhssIY8TUHI>j@TlGf9,79ofc'.^_`t-$`e;QFFM4uWYa=6"h:MBZk`]l3;+8FTEMQ?29*Q_Q#6Vh&Q4l+MNZtc1*6c.6tkY!.%qsh:h:=.^I5Ni8J70&HdHMCMUal<hB6@XfW&.K7/&nRe./nOHG(EuR&'BWH/+r.AY)9BCCUc;A!:Zn.e<.e_QOOO3DRF.EEEUe9B!Y7mRc#siBZW++Z%i&X23gK;7-.3;+Slq8:NKcH&SBd+]WgFjJpLe$50_(l':.YPbKnuA?>Zt;[[igeYV`M:pSs*7`Q/]DT\TNlLM\O*k?%sfH3b.1K;nim+a"gAC;`^gCV^_n/KjNjtPut-K02t,R:m%%Z9F>3]PEZ?bQtg%Bb9<jin=;Do;Ad*cb)H"d,0<e*:`\g+Pq.1M;'fX6%BEE$]$3Ij5A1+.D/"#108)EX.:XB4K/pcF`q-M]PWF8rUA/Z#&B:/EK2T+AKV^EEGu;r0@8W5P#2Q.+ZYLYk.b5OIX(*GR&f@*S$*1^.F:2W8<`2+;\"0j8DQW)(cS-)L:CF@D;+\h_,P.,6UpVE,E^LE=0%O1&S<L5_b!_78qdeBfFY`Qr[k5q:7_Rm^/Rkc^_lA,[#JT-;+J(Ka^GLPdr5f][SD2U'-R^ERpGR"kKc'bg`gG?;,D0+T0?T+/J?@I=mbNcX&tnnJ!W#MDrS7LQ@J:"'LK,JRB[>mFV5^:!O[#UAP6@kt(=qlNdch;9C*D7'pLt5+e#\5p]OnI4;ld.qONd$<Sgq@NC9%u)aYBT#EoJ1CWiZ(s-P2SC(S"$\XtJmq3p3Ijo6>7??9@!:%nQWeLb:G#]ub'U!7Xd8#>h&\5!==>PLYSuPk;:W'*nkLl2q<F#F'<$_p7hYpB3K*1>YQOl<(t9SR8&D@KA39"Pi)K!j(N>L[[.I;BTsUA\'JB)3*X0eg[1SN%0Cb$Ra00:>/@cE2T_5LLd/A1h^'mFBdBSW\ie_0PL<>'$8kHmDMP"TRj>1<UIh"3b94X"Bss+1mRKgi^+HRSLtDNS9BC3F8e.SW0:gn2+*IYef=bC$\&0G?-u?+D\.to4!a8G7o';,/K_`e!AJO@N=i-QJ6Jie%/*S7Io&iS[AkJIr'1`SOXa.25tBYB"'I',1Er%>D:BbKC8=DO1fN0M%\OfLpJPn\Z#"d(rJL"ZHBa\5falOM$kA*;7nMGLGg'Jgk&^?IY;aOg=Sbou'`3">`RXFt'X9WJ*(p#'a[*K;!L3n$%6`o[Y%_]?DG`6,$I3%,ku(Uij%q)g"3@i261;E3l*M=97l<XF>g`'d)b)_,KlkK-p.*/!f2eU,cVS)ITdfgJX!Pt$$4Hia_^JTBj,D$be$,+0WO.E7N6VSkUT^&8f:.V+]<8$OXZW*+<!RdsGkb>4lgV(JMk$K#?9Qu$SV7]n`s.ns_q^K%i`VT?CPr0B<-p+.'c/Nh>:dSnN>(d=P<=@q=TLHN\QGkWAUV8QQ)R],6#Mm]6hX&$N:s,ZpDt3<;srYHh;ED$&`oUh+#8_"Y='uKS)L"Z&g$_?:5=F-^YJt<j6]]=rGL!L;g/cqknsgOjGW:=mK*KbAhWBBctn=UO,,hoct[K:Wt?M8Q+])_+DCQ_/XV+Vm:J`k,?bfSK7P*VG(O=UF1W<@D:->4T]9_dUu1%aD?`M#=]FpMg)`$'dX2_P?F(9dD,jZLNoR\[5.ot"$,_PiAM5#je^a,`aiPFr2]kJLB;lob+'Hq8aa!nMXpu(+@!3Ut)K/@Qs#1]nlefNf@iHBAhI0cM^d7H_5B.8#TR?_cK@[6XIueaaW"(@l4=T'D'257nX9ZSNT&nZ-*'3aeo\oK!E!Q/9:$$)j'3Rn+EY,,*MLP=Z+`Fm*)ZHRb%no(#$Z4Z-7r!G`C*I^BdnElr45[VDYfY^M70j.c]s_R_#[P>*GQg20,`5oZ]U?C\gUAC\Jl*Ml)1GDeJS!6.Sl^^-bD"1<!VUpE)g!BF$=.TuHHOpC+rJrs;%kJL[LcLB`;+S$cH[l-SG4PiV<LkrVe30_BE;cGajOd6f!^Xg3Q'eq&OF7IqA)%RFN`*7p=>T0_MH=UB6oXL^3th/Fj/[Z2^\QWeiT)p\QZVq1Y:9PEHC6eo>G;8l[R;Hi@8@5R1BIdU#Y!_IWf4CmS9qtY,f^gq4g00n)s5Y4^Z]HQ_P/5q+;FdWKZ?o;iY)3B"mqAcYAN\oX3.c?$O8/*lf6%(k7#r0uEP?+$?]:m#U8?6[^WYH-(i&s2MT5VWNKD#6,1=4iLm*]T,!VClSlf<&)F']g7"E:-/4n_6M3]~>endstream
+/Border [ 0 0 0 ]
+/Rect [ 219.4229 255.5354 277.7729 267.5354 ]
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI
+/URI (https\072\057\057skillsbankme\056com\057)
+>>
+/Rect [ 164.95291 228.23542 243.8529 241.23542 ]
+/BS <<
+/W 0
+>>
+/Subtype /Link
+/NM (fitz\055L0)
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI
+/URI (https\072\057\057dena\055elmasry\056ai\056studio\057)
+>>
+/Rect [ 109.36291 214.83539 209.95291 227.83539 ]
+/BS <<
+/W 0
+>>
+/Subtype /Link
+/NM (fitz\055L1)
+>>
+endobj
+22 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+endobj
+23 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
 endobj
 xref
-0 20
+0 24
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000532 00000 n 
-0000000720 00000 n 
-0000000926 00000 n 
-0000001161 00000 n 
-0000001367 00000 n 
-0000001568 00000 n 
-0000001741 00000 n 
-0000001916 00000 n 
-0000002116 00000 n 
-0000002304 00000 n 
-0000002562 00000 n 
-0000002632 00000 n 
-0000002924 00000 n 
-0000002991 00000 n 
-0000005635 00000 n 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000121 00000 n 
+0000000170 00000 n 
+0000005847 00000 n 
+0000006077 00000 n 
+0000006269 00000 n 
+0000006459 00000 n 
+0000006675 00000 n 
+0000013120 00000 n 
+0000013312 00000 n 
+0000013549 00000 n 
+0000013593 00000 n 
+0000013701 00000 n 
+0000013814 00000 n 
+0000014075 00000 n 
+0000014312 00000 n 
+0000014541 00000 n 
+0000014729 00000 n 
+0000014919 00000 n 
+0000015102 00000 n 
+0000015298 00000 n 
+0000015401 00000 n 
 trailer
 <<
-/ID 
-[<84a52b48d9c03c378f24fb94d3c06cd8><84a52b48d9c03c378f24fb94d3c06cd8>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 16 0 R
-/Root 15 0 R
-/Size 20
+/Size 24
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-8149
+15499
 %%EOF

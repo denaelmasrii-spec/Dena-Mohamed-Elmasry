@@ -15,6 +15,7 @@ import { HeroSection } from './components/HeroSection';
 import { GlanceStrip } from './components/GlanceStrip';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { MoreWorkSection } from './components/MoreWorkSection';
+import { DesignBrainSection } from './components/DesignBrainSection';
 import { ApproachSection } from './components/ApproachSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactFooter } from './components/ContactFooter';
@@ -113,18 +114,24 @@ export default function App() {
   }, [route.view]);
 
   const navigate = (nextRoute: AppRoute, hash?: string) => {
+    const leavingSubpage = route.view !== 'home' && nextRoute.view === 'home';
     const nextPath = buildPath(nextRoute);
     const fullUrl = hash ? `${nextPath}#${hash}` : nextPath;
     window.history.pushState(null, '', fullUrl);
     setRoute(nextRoute);
 
     if (hash) {
-      requestAnimationFrame(() => {
+      const scrollToTarget = () => {
         const el = document.getElementById(hash);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-      });
+      };
+      if (leavingSubpage) {
+        window.setTimeout(scrollToTarget, 480);
+      } else {
+        requestAnimationFrame(scrollToTarget);
+      }
     } else {
       const reduced =
         typeof window !== 'undefined' &&
@@ -220,6 +227,7 @@ export default function App() {
                   locale={locale}
                   theme={theme}
                   onJumpToWork={() => handleNavigateHome('work')}
+                  onNavigateContact={handleNavigateContact}
                 />
                 <GlanceStrip locale={locale} />
                 <SelectedWorkSection
@@ -230,6 +238,7 @@ export default function App() {
                   locale={locale}
                   onOpenCaseStudy={handleOpenCaseStudy}
                 />
+                <DesignBrainSection locale={locale} />
                 <ApproachSection locale={locale} />
                 <AboutSection locale={locale} />
               </>
@@ -238,7 +247,7 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      <ContactFooter locale={locale} />
+      <ContactFooter locale={locale} onNavigateContact={handleNavigateContact} />
       </div>
     </MotionConfig>
   );

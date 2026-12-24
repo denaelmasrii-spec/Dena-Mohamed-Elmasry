@@ -43,13 +43,6 @@ const WIDE_COVER_FRAMING: Record<string, CoverFramingConfig> = {
     borderClass: 'border-zinc-200 dark:border-[#27272A]',
     isWideContain: true,
   },
-  glimsy: {
-    fitClass: 'object-contain object-center',
-    paddingClass: '',
-    backdropClass: 'bg-gradient-to-r from-[#5E1FD0] to-[#D93AB5]',
-    borderClass: 'border-zinc-200/70 dark:border-[#27272A]',
-    isWideContain: true,
-  },
   peip: {
     fitClass: 'object-contain object-center',
     paddingClass: '',

@@ -94,8 +94,8 @@ export function HeroFigmaHeadline({ locale }: HeroFigmaHeadlineProps) {
       data-testid="hero-figma-headline"
       className="tracking-[-0.03em] leading-[1.08] mb-6"
     >
-      {/* Line 1: Soft Translucent Grey Glass Weight */}
-      <span className="block w-fit mb-2.5 font-medium text-[rgba(113,113,122,0.72)] dark:text-[rgba(161,161,170,0.72)] backdrop-blur-[2px] text-[38px] sm:text-[44px] md:text-[56px] transition-colors duration-300">
+      {/* Line 1: Sculpted Frosted Translucent Glass Text in Newsreader */}
+      <span className="block w-fit mb-2.5 font-newsreader font-semibold text-[48px] md:text-[62px] leading-[1.08] tracking-[-0.02em] bg-gradient-to-b from-zinc-400/75 via-zinc-500/45 to-zinc-300/30 dark:from-white/60 dark:via-zinc-300/35 dark:to-white/15 bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] hero-glass-text transition-colors duration-300">
         {isAr ? 'أهلاً، أنا' : 'Hello, I am'}
       </span>
 

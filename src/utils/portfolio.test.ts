@@ -1011,7 +1011,7 @@ test('41 · Glimsy all 10 case study media slots use exact attached assets, fram
   );
 
   const hero = getMediaSlot('glimsy', 'hero');
-  assert.equal(hero?.customSrc, '/assets/aistudio/hero_frame_8a5aa590.jpg');
+  assert.equal(hero?.customSrc, '/assets/aistudio/Thumbnail__1__0b1cb075.jpg');
   assert.equal(hero?.width, 1600);
   assert.equal(hero?.height, 900);
   assert.equal(hero?.caption.en, 'Hero frame · Glimsy (Social)');
@@ -1072,7 +1072,7 @@ test('41 · Glimsy all 10 case study media slots use exact attached assets, fram
   for (const [slot, customSrc, captionEn] of [
     ['final-1', '/assets/aistudio/primary_screen_solution_01_cc01d6d3.jpg', 'Final screen 01 · Glimsy primary view'],
     ['final-2', '/assets/aistudio/detail_workflow_solution_02_59d74354.jpg', 'Final screen 02 · Glimsy detail workflow'],
-    ['final-3', '/assets/aistudio/10___Final_screen_03___Glimsy_profile_and_available_states_2975a20d.jpg', 'Final screen 03 · Glimsy responsive state'],
+    ['final-3', '/assets/aistudio/glimsy_final_screen_03_titled_cdb1586f.png', 'Final screen 03 · Glimsy responsive state'],
   ] as const) {
     const item = getMediaSlot('glimsy', slot);
     assert.ok(item, `Glimsy ${slot} must exist`);

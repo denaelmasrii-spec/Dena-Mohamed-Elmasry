@@ -76,11 +76,18 @@ export interface ApproachItem {
 
 export interface CaseStudyContent {
   subtitle?: BilingualString;
+  leadOverride?: BilingualString;
+  industryOverride?: BilingualString;
   metaOverrides?: {
     business?: BilingualString;
     role?: BilingualString;
     platforms?: BilingualString;
     scope?: BilingualString;
+  };
+  calloutLabels?: {
+    pattern?: BilingualString;
+    structure?: BilingualString;
+    system?: BilingualString;
   };
   callouts: {
     pattern: BilingualString;
@@ -98,6 +105,13 @@ export interface CaseStudyContent {
   };
   hasPerformanceMetrics: false;
   outcomeNotice: BilingualString;
+  hideOutcomeNotice?: boolean;
+  outcomeCallout?: {
+    title: BilingualString;
+    body: BilingualString;
+    footer: BilingualString;
+    placement?: 'afterFirst' | 'afterAll' | 'afterExtras';
+  };
   imageCaptions: {
     hero: BilingualString;
     problemOrBefore: BilingualString;

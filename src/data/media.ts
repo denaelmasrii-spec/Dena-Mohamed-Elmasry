@@ -743,7 +743,7 @@ const explicitManifest: Record<string, ProjectMediaItem[]> = {
         },
         'mobile'
       ),
-      customSrc: '/assets/aistudio/hero_frame_8a5aa590.jpg',
+      customSrc: '/assets/aistudio/Thumbnail__1__0b1cb075.jpg',
       surfaceVariant: 'light',
       rounded: true,
       hoverScale: '1.02',
@@ -955,7 +955,7 @@ const explicitManifest: Record<string, ProjectMediaItem[]> = {
         },
         'mobile'
       ),
-      customSrc: '/assets/aistudio/10___Final_screen_03___Glimsy_profile_and_available_states_2975a20d.jpg',
+      customSrc: '/assets/aistudio/glimsy_final_screen_03_titled_cdb1586f.png',
       surfaceVariant: 'light',
       surfaceBg: '#F8F7FC',
       hoverScale: '1.02',

@@ -3,7 +3,7 @@ import { ArrowDown, Download } from 'lucide-react';
 import type { Locale } from '../data/types';
 import { portfolioData } from '../utils/portfolio';
 import { clampPointerToBounds, normalizePointerOffset } from '../utils/heroMotion';
-import { bstring } from '../data/translations';
+import { bstring, uiCopy } from '../data/translations';
 import { usePrefersReducedMotion } from './MotionPrimitives';
 import { HeroBackgroundField } from './HeroBackgroundField';
 import { HeroFigmaHeadline } from './HeroFigmaHeadline';
@@ -13,9 +13,15 @@ interface HeroSectionProps {
   locale: Locale;
   theme: 'light' | 'dark';
   onJumpToWork: () => void;
+  onNavigateContact: () => void;
 }
 
-export function HeroSection({ locale, theme, onJumpToWork }: HeroSectionProps) {
+export function HeroSection({
+  locale,
+  theme,
+  onJumpToWork,
+  onNavigateContact,
+}: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReduced = usePrefersReducedMotion();
   const [isPointerActive, setIsPointerActive] = useState(false);
@@ -203,6 +209,24 @@ export function HeroSection({ locale, theme, onJumpToWork }: HeroSectionProps) {
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{bstring(hero.buttons.secondary, locale)}</span>
+              </a>
+
+              <a
+                href={locale === 'ar' ? '/ar/contact' : '/contact'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateContact();
+                }}
+                data-testid="hero-get-in-touch-link"
+                className="group text-[13px] font-medium text-zinc-600 dark:text-zinc-400 hover:text-[#0D0D0F] dark:hover:text-white inline-flex items-center justify-center sm:justify-start gap-1.5 transition-colors duration-150 whitespace-nowrap min-h-[44px] px-1 cursor-pointer"
+              >
+                <span>{uiCopy.contact.getInTouch[locale]}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                >
+                  →
+                </span>
               </a>
             </div>
           </div>
